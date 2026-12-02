@@ -842,6 +842,15 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
         
           <li class="md-nav__item">
+  <a href="#AUIB_DISABLE_WERROR" class="md-nav__link">
+    <span class="md-ellipsis">
+      AUIB_DISABLE_WERROR (=TRUE|FALSE)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#auib_produced_packages_self_sufficient-falsetrue" class="md-nav__link">
     <span class="md-ellipsis">
       AUIB_PRODUCED_PACKAGES_SELF_SUFFICIENT (=FALSE|TRUE)
@@ -2385,6 +2394,15 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
         
           <li class="md-nav__item">
+  <a href="#AUIB_DISABLE_WERROR" class="md-nav__link">
+    <span class="md-ellipsis">
+      AUIB_DISABLE_WERROR (=TRUE|FALSE)
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#auib_produced_packages_self_sufficient-falsetrue" class="md-nav__link">
     <span class="md-ellipsis">
       AUIB_PRODUCED_PACKAGES_SELF_SUFFICIENT (=FALSE|TRUE)
@@ -3111,6 +3129,16 @@ from a repository.</p>
 <p>Disables precompiled binaries, building all dependencies locally. You may want to set up <a href="./#CI_CACHING">CI caching</a>.</p>
 <h3 id="AUIB_FORCE_PRECOMPILED">AUIB_FORCE_PRECOMPILED (=FALSE|TRUE)<a class="headerlink" href="#AUIB_FORCE_PRECOMPILED" title="Permanent link">#</a></h3>
 <p>Disables local compilation. If a precompiled binary was not found, a configure-time error is raised.</p>
+<h3 id="AUIB_DISABLE_WERROR">AUIB_DISABLE_WERROR (=TRUE|FALSE)<a class="headerlink" href="#AUIB_DISABLE_WERROR" title="Permanent link">#</a></h3>
+<p>Removes <code>-Werror</code>, <code>-Werror=&lt;warning&gt;</code>, <code>-pedantic-errors</code> (and <code>/WX</code> for MSVC) from the build of each <em>dependency</em>.
+Whether a <em>dependency</em> compiles without warnings with your compiler is none of your business: a new compiler version
+makes a perfectly working library fail to build because of a warning in its own tests. Fixing that is the job of the
+<em>dependency</em>'s maintainer.</p>
+<p>The flags are removed from the generated build files (<code>build.ninja</code>, <code>flags.make</code>) between configure and build, so it
+does not matter how the <em>dependency</em> has added them (<code>CMAKE_CXX_FLAGS</code>, <code>target_compile_options</code>, a preset). Only Ninja
+and Unix Makefiles generators are handled; for others a message is printed and nothing is changed.</p>
+<p>Per-dependency switch: <code>AUIB_&lt;NAME&gt;_DISABLE_WERROR</code>, i.e. <code>-DAUIB_BENCHMARK_DISABLE_WERROR=FALSE</code>.</p>
+<p>Defaults to <code>TRUE</code>.</p>
 <h3 id="auib_produced_packages_self_sufficient-falsetrue">AUIB_PRODUCED_PACKAGES_SELF_SUFFICIENT (=FALSE|TRUE)<a class="headerlink" href="#auib_produced_packages_self_sufficient-falsetrue" title="Permanent link">#</a></h3>
 <p>The <code>AUIB_PRODUCED_PACKAGES_SELF_SUFFICIENT</code> flag can be used to enable self-sufficiency of packages produced with AUI
 Boot. This means that the dependencies required for building these packages are included in the package (<code>tar.gz</code>)
