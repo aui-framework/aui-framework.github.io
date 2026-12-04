@@ -1312,6 +1312,30 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
       
         <li class="md-nav__item">
+  <a href="#public-fields-and-signals" class="md-nav__link">
+    <span class="md-ellipsis">
+      Public fields and Signals
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Public fields and Signals">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#AStringView::WHITESPACE" class="md-nav__link">
+    <span class="md-ellipsis">
+      WHITESPACE
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#public-methods" class="md-nav__link">
     <span class="md-ellipsis">
       Public Methods
@@ -1542,6 +1566,14 @@ return an <a href="../astring/">AString</a> or <a href="../astringvector/">AStri
 </span></span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="hll"><span class="w">    </span><span class="p">}</span>
 </span></span></code></pre></div>
 </details>
+<h2 id="public-fields-and-signals">Public fields and Signals<a class="headerlink" href="#public-fields-and-signals" title="Permanent link">#</a></h2>
+<hr />
+<div style="position:absolute;opacity:0">
+<h3 AStringView::WHITESPACE id="AStringView::WHITESPACE">WHITESPACE<a class="headerlink" href="#AStringView::WHITESPACE" title="Permanent link">#</a></h3>
+</div>
+<p><code class="language-cpp highlight"><span class="k">const</span><span class="w"> </span><span class="kt">char</span><span class="o">*</span><span class="w"> </span><span class="n">WHITESPACE</span></code></p>
+<p>Whitespace removed by trim(), trimLeft() and trimRight() without arguments: space, <code>\t</code>, <code>\n</code>, <code>\v</code>,
+<code>\f</code>, <code>\r</code> (like <code>str.strip()</code> in Python).</p>
 <h2 id="public-methods">Public Methods<a class="headerlink" href="#public-methods" title="Permanent link">#</a></h2>
 <div style="position:absolute;opacity:0">
 <h3 AStringView::data_ id="AStringView::data">data<a class="headerlink" href="#AStringView::data" title="Permanent link">#</a></h3>
@@ -1750,9 +1782,25 @@ See also: <code>bytes</code>, <code>encode</code>.</p>
 <h3 AStringView::trim_ id="AStringView::trim">trim<a class="headerlink" href="#AStringView::trim" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trim</span><span class="p">(</span><span class="n"><a href="../achar/">AChar</a></span><span class="w"> </span><span class="n">symbol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39; &#39;</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trim</span><span class="p">()</span>
 </span></code></pre></div>
-<p>Removes leading and trailing occurrences of <code>symbol</code>.</p>
+<p>Removes leading and trailing whitespace (WHITESPACE), line breaks included.</p>
+<dl class="doxygen-dl">
+<dt>Returns</dt>
+<dd>trimmed view.
+
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n">AStringView</span><span class="p">(</span><span class="s">&quot;  a b  &quot;</span><span class="p">).</span><span class="n">trim</span><span class="p">();</span><span class="w">       </span><span class="c1">// &quot;a b&quot;</span>
+</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n">AStringView</span><span class="p">(</span><span class="s">&quot;</span><span class="se">\t</span><span class="s"> a </span><span class="se">\r\n</span><span class="s">&quot;</span><span class="p">).</span><span class="n">trim</span><span class="p">();</span><span class="w">     </span><span class="c1">// &quot;a&quot;</span>
+</span><span id="__span-22-3"><a id="__codelineno-22-3" name="__codelineno-22-3" href="#__codelineno-22-3"></a><span class="err">```</span><span class="o">&lt;/</span><span class="n">dd</span><span class="o">&gt;</span>
+</span><span id="__span-22-4"><a id="__codelineno-22-4" name="__codelineno-22-4" href="#__codelineno-22-4"></a><span class="o">&lt;/</span><span class="n">dl</span><span class="o">&gt;</span>
+</span><span id="__span-22-5"><a id="__codelineno-22-5" name="__codelineno-22-5" href="#__codelineno-22-5"></a>
+</span><span id="__span-22-6"><a id="__codelineno-22-6" name="__codelineno-22-6" href="#__codelineno-22-6"></a><span class="o">---</span>
+</span><span id="__span-22-7"><a id="__codelineno-22-7" name="__codelineno-22-7" href="#__codelineno-22-7"></a>
+</span><span id="__span-22-8"><a id="__codelineno-22-8" name="__codelineno-22-8" href="#__codelineno-22-8"></a><span class="err">```</span><span class="n">cpp</span>
+</span><span id="__span-22-9"><a id="__codelineno-22-9" name="__codelineno-22-9" href="#__codelineno-22-9"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trim</span><span class="p">(</span><span class="n"><a href="../achar/">AChar</a></span><span class="w"> </span><span class="n">symbol</span><span class="p">)</span>
+</span></code></pre></div>
+
+Removes leading and trailing occurrences of `symbol`.
 <dl class="doxygen-dl">
 <dt>Arguments</dt>
 <dd><div style="display: table">
@@ -1764,12 +1812,15 @@ See also: <code>bytes</code>, <code>encode</code>.</p>
 <dt>Returns</dt>
 <dd>trimmed view.</dd>
 </dl>
-<p>Removes only the single symbol. To remove several symbols at once, use trim(AStringView).</p>
-<hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trim</span><span class="p">(</span><span class="n">AStringView</span><span class="w"> </span><span class="n">symbols</span><span class="p">)</span>
+Removes only the single symbol. To remove whitespace, use trim(); several symbols at once, trim(AStringView).
+
+---
+
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trim</span><span class="p">(</span><span class="n">AStringView</span><span class="w"> </span><span class="n">symbols</span><span class="p">)</span>
 </span></code></pre></div>
-<p>Removes leading and trailing symbols that belong to the set <code>symbols</code> (like <code>str.strip(chars)</code> in
-Python).</p>
+
+Removes leading and trailing symbols that belong to the set `symbols` (like `str.strip(chars)` in
+Python).
 <dl class="doxygen-dl">
 <dt>Arguments</dt>
 <dd><div style="display: table">
@@ -1781,18 +1832,29 @@ Python).</p>
 <dt>Returns</dt>
 <dd>trimmed view.
 
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">AStringView</span><span class="p">(</span><span class="s">&quot; </span><span class="se">\t</span><span class="s"> a b </span><span class="se">\r\n</span><span class="s">&quot;</span><span class="p">).</span><span class="n">trim</span><span class="p">(</span><span class="s">&quot; </span><span class="se">\t\r\n</span><span class="s">&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// &quot;a b&quot;</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n">AStringView</span><span class="p">(</span><span class="s">&quot;xyhixyx&quot;</span><span class="p">).</span><span class="n">trim</span><span class="p">(</span><span class="s">&quot;xy&quot;</span><span class="p">);</span><span class="w">           </span><span class="c1">// &quot;hi&quot;</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a><span class="err">```</span><span class="o">&lt;/</span><span class="n">dd</span><span class="o">&gt;</span>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="o">&lt;/</span><span class="n">dl</span><span class="o">&gt;</span>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="o">&lt;</span><span class="n">div</span><span class="w"> </span><span class="n">style</span><span class="o">=</span><span class="s">&quot;position:absolute;opacity:0&quot;</span><span class="w"> </span><span class="n">markdown</span><span class="o">&gt;</span>
-</span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="cp">### trimLeft { #AStringView::trimLeft AStringView::trimLeft() } </span>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="o">&lt;/</span><span class="n">div</span><span class="o">&gt;</span>
-</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="o">---</span>
-</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a>
-</span><span id="__span-23-11"><a id="__codelineno-23-11" name="__codelineno-23-11" href="#__codelineno-23-11"></a><span class="err">```</span><span class="n">cpp</span>
-</span><span id="__span-23-12"><a id="__codelineno-23-12" name="__codelineno-23-12" href="#__codelineno-23-12"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimLeft</span><span class="p">(</span><span class="n"><a href="../achar/">AChar</a></span><span class="w"> </span><span class="n">symbol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39; &#39;</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">AStringView</span><span class="p">(</span><span class="s">&quot; </span><span class="se">\t</span><span class="s"> a b </span><span class="se">\r\n</span><span class="s">&quot;</span><span class="p">).</span><span class="n">trim</span><span class="p">(</span><span class="s">&quot; </span><span class="se">\t\r\n</span><span class="s">&quot;</span><span class="p">);</span><span class="w"> </span><span class="c1">// &quot;a b&quot;</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="n">AStringView</span><span class="p">(</span><span class="s">&quot;xyhixyx&quot;</span><span class="p">).</span><span class="n">trim</span><span class="p">(</span><span class="s">&quot;xy&quot;</span><span class="p">);</span><span class="w">           </span><span class="c1">// &quot;hi&quot;</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a><span class="err">```</span><span class="o">&lt;/</span><span class="n">dd</span><span class="o">&gt;</span>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="o">&lt;/</span><span class="n">dl</span><span class="o">&gt;</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="o">&lt;</span><span class="n">div</span><span class="w"> </span><span class="n">style</span><span class="o">=</span><span class="s">&quot;position:absolute;opacity:0&quot;</span><span class="w"> </span><span class="n">markdown</span><span class="o">&gt;</span>
+</span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="cp">### trimLeft { #AStringView::trimLeft AStringView::trimLeft() } </span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="o">&lt;/</span><span class="n">div</span><span class="o">&gt;</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="o">---</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a>
+</span><span id="__span-24-11"><a id="__codelineno-24-11" name="__codelineno-24-11" href="#__codelineno-24-11"></a><span class="err">```</span><span class="n">cpp</span>
+</span><span id="__span-24-12"><a id="__codelineno-24-12" name="__codelineno-24-12" href="#__codelineno-24-12"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimLeft</span><span class="p">()</span>
+</span></code></pre></div>
+
+Removes leading whitespace (WHITESPACE).
+<dl class="doxygen-dl">
+<dt>Returns</dt>
+<dd>view without leading whitespace.</dd>
+</dl>
+
+---
+
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimLeft</span><span class="p">(</span><span class="n"><a href="../achar/">AChar</a></span><span class="w"> </span><span class="n">symbol</span><span class="p">)</span>
 </span></code></pre></div>
 
 Removes leading occurrences of `symbol`.
@@ -1810,7 +1872,7 @@ Removes leading occurrences of `symbol`.
 
 ---
 
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimLeft</span><span class="p">(</span><span class="n">AStringView</span><span class="w"> </span><span class="n">symbols</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimLeft</span><span class="p">(</span><span class="n">AStringView</span><span class="w"> </span><span class="n">symbols</span><span class="p">)</span>
 </span></code></pre></div>
 
 Removes leading symbols that belong to the set `symbols` (like `str.lstrip(chars)` in Python).
@@ -1832,7 +1894,18 @@ quantity. Empty set removes nothing.</div>
 
 ---
 
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimRight</span><span class="p">(</span><span class="n"><a href="../achar/">AChar</a></span><span class="w"> </span><span class="n">symbol</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="sc">&#39; &#39;</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimRight</span><span class="p">()</span>
+</span></code></pre></div>
+
+Removes trailing whitespace (WHITESPACE).
+<dl class="doxygen-dl">
+<dt>Returns</dt>
+<dd>view without trailing whitespace.</dd>
+</dl>
+
+---
+
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimRight</span><span class="p">(</span><span class="n"><a href="../achar/">AChar</a></span><span class="w"> </span><span class="n">symbol</span><span class="p">)</span>
 </span></code></pre></div>
 
 Removes trailing occurrences of `symbol`.
@@ -1850,7 +1923,7 @@ Removes trailing occurrences of `symbol`.
 
 ---
 
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimRight</span><span class="p">(</span><span class="n">AStringView</span><span class="w"> </span><span class="n">symbols</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="k">constexpr</span><span class="w"> </span><span class="n">AStringView</span><span class="w"> </span><span class="n">AStringView</span><span class="o">::</span><span class="n">trimRight</span><span class="p">(</span><span class="n">AStringView</span><span class="w"> </span><span class="n">symbols</span><span class="p">)</span>
 </span></code></pre></div>
 
 Removes trailing symbols that belong to the set `symbols` (like `str.rstrip(chars)` in Python).
