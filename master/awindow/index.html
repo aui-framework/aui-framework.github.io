@@ -924,6 +924,24 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
         
           <li class="md-nav__item">
+  <a href="#AWindow::isVsyncEnabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      isVsyncEnabled
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#AWindow::isVsyncSupported" class="md-nav__link">
+    <span class="md-ellipsis">
+      isVsyncSupported
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#AWindow::mapPosition" class="md-nav__link">
     <span class="md-ellipsis">
       mapPosition
@@ -1026,6 +1044,15 @@ We are migrating to a new documentation engine. Please report presentation issue
   <a href="#AWindow::setTitlebar" class="md-nav__link">
     <span class="md-ellipsis">
       setTitlebar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#AWindow::setVsyncEnabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      setVsyncEnabled
     </span>
   </a>
   
@@ -2755,6 +2782,24 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
         
           <li class="md-nav__item">
+  <a href="#AWindow::isVsyncEnabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      isVsyncEnabled
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#AWindow::isVsyncSupported" class="md-nav__link">
+    <span class="md-ellipsis">
+      isVsyncSupported
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#AWindow::mapPosition" class="md-nav__link">
     <span class="md-ellipsis">
       mapPosition
@@ -2857,6 +2902,15 @@ We are migrating to a new documentation engine. Please report presentation issue
   <a href="#AWindow::setTitlebar" class="md-nav__link">
     <span class="md-ellipsis">
       setTitlebar
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#AWindow::setVsyncEnabled" class="md-nav__link">
+    <span class="md-ellipsis">
+      setVsyncEnabled
     </span>
   </a>
   
@@ -4131,10 +4185,32 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <dd>true if the user input is blocked by `AWindow::blockUserInput` (i.e., a modal child window is open).</dd>
 </dl>
 <div style="position:absolute;opacity:0">
+<h3 AWindow::isVsyncEnabled_ id="AWindow::isVsyncEnabled">isVsyncEnabled<a class="headerlink" href="#AWindow::isVsyncEnabled" title="Permanent link">#</a></h3>
+</div>
+<hr />
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">isVsyncEnabled</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Reports whether VSync is enabled for this window.</p>
+<dl class="doxygen-dl">
+<dt>Returns</dt>
+<dd>`true` if the last recorded swap interval is greater than zero.</dd>
+</dl>
+<p>See <a href="./#AWindow::setVsyncEnabled"><code>AWindow::setVsyncEnabled()</code></a> for when changes take effect.
+See <a href="../irenderingcontext/#IRenderingContext::swapInterval"><code>IRenderingContext::swapInterval()</code></a> to get the swap interval.</p>
+<div style="position:absolute;opacity:0">
+<h3 AWindow::isVsyncSupported_ id="AWindow::isVsyncSupported">isVsyncSupported<a class="headerlink" href="#AWindow::isVsyncSupported" title="Permanent link">#</a></h3>
+</div>
+<hr />
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">isVsyncSupported</span><span class="p">()</span>
+</span></code></pre></div>
+<p>See <a href="../irenderingcontext/#IRenderingContext::isVsyncSupported"><code>IRenderingContext::isVsyncSupported()</code></a>.</p>
+<dl class="doxygen-dl">
+</dl>
+<div style="position:absolute;opacity:0">
 <h3 AWindow::mapPosition_ id="AWindow::mapPosition">mapPosition<a class="headerlink" href="#AWindow::mapPosition" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-59-1"><a id="__codelineno-59-1" name="__codelineno-59-1" href="#__codelineno-59-1"></a><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">mapPosition</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">mapPosition</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Translates coordinates from the monitor's coordinate space to the coordinate space of this window.</p>
 <dl class="doxygen-dl">
@@ -4152,7 +4228,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::mapPositionTo_ id="AWindow::mapPositionTo">mapPositionTo<a class="headerlink" href="#AWindow::mapPositionTo" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-60-1"><a id="__codelineno-60-1" name="__codelineno-60-1" href="#__codelineno-60-1"></a><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">mapPositionTo</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n">AWindow</span><span class="o">&gt;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">mapPositionTo</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n">AWindow</span><span class="o">&gt;</span><span class="w"> </span><span class="n">other</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Translates coordinates from the coordinate space of this window to the coordinate space of another window.</p>
 <dl class="doxygen-dl">
@@ -4174,7 +4250,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::maximize_ id="AWindow::maximize">maximize<a class="headerlink" href="#AWindow::maximize" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-61-1"><a id="__codelineno-61-1" name="__codelineno-61-1" href="#__codelineno-61-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">maximize</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">maximize</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Maximizes window (makes window fullscreen)</p>
 <dl class="doxygen-dl">
@@ -4185,7 +4261,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::minimize_ id="AWindow::minimize">minimize<a class="headerlink" href="#AWindow::minimize" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-62-1"><a id="__codelineno-62-1" name="__codelineno-62-1" href="#__codelineno-62-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">minimize</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">minimize</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Minimizes window (hide window to the taskbar, iconifies)</p>
 <dl class="doxygen-dl">
@@ -4196,7 +4272,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::moveToCenter_ id="AWindow::moveToCenter">moveToCenter<a class="headerlink" href="#AWindow::moveToCenter" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-63-1"><a id="__codelineno-63-1" name="__codelineno-63-1" href="#__codelineno-63-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">moveToCenter</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">moveToCenter</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Moves the window to the center of monitor.</p>
 <dl class="doxygen-dl">
@@ -4206,7 +4282,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::onCloseButtonClicked_ id="AWindow::onCloseButtonClicked">onCloseButtonClicked<a class="headerlink" href="#AWindow::onCloseButtonClicked" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-64-1"><a id="__codelineno-64-1" name="__codelineno-64-1" href="#__codelineno-64-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">onCloseButtonClicked</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="k">virtual</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">onCloseButtonClicked</span><span class="p">()</span>
 </span></code></pre></div>
 <p>The user clicked the close button.</p>
 <dl class="doxygen-dl">
@@ -4216,7 +4292,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::parentWindow_ id="AWindow::parentWindow">parentWindow<a class="headerlink" href="#AWindow::parentWindow" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-65-1"><a id="__codelineno-65-1" name="__codelineno-65-1" href="#__codelineno-65-1"></a><span class="n">AWindow</span><span class="o">*</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">parentWindow</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="n">AWindow</span><span class="o">*</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">parentWindow</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
@@ -4226,7 +4302,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::restore_ id="AWindow::restore">restore<a class="headerlink" href="#AWindow::restore" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-66-1"><a id="__codelineno-66-1" name="__codelineno-66-1" href="#__codelineno-66-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">restore</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">restore</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Restores window (shows window from taskbar)</p>
 <dl class="doxygen-dl">
@@ -4235,7 +4311,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::setMobileScreenOrientation_ id="AWindow::setMobileScreenOrientation">setMobileScreenOrientation<a class="headerlink" href="#AWindow::setMobileScreenOrientation" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-67-1"><a id="__codelineno-67-1" name="__codelineno-67-1" href="#__codelineno-67-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setMobileScreenOrientation</span><span class="p">(</span><span class="n"><a href="../ascreenorientation/">AScreenOrientation</a></span><span class="w"> </span><span class="n">screenOrientation</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setMobileScreenOrientation</span><span class="p">(</span><span class="n"><a href="../ascreenorientation/">AScreenOrientation</a></span><span class="w"> </span><span class="n">screenOrientation</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Controls mobile device's screen orientation when this window is on the foreground.</p>
 <dl class="doxygen-dl">
@@ -4245,7 +4321,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::setResizable_ id="AWindow::setResizable">setResizable<a class="headerlink" href="#AWindow::setResizable" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-68-1"><a id="__codelineno-68-1" name="__codelineno-68-1" href="#__codelineno-68-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setResizable</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">resizable</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setResizable</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">resizable</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Allows or forbids the user to resize the window.</p>
 <dl class="doxygen-dl">
@@ -4254,7 +4330,7 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::setTitle_ id="AWindow::setTitle">setTitle<a class="headerlink" href="#AWindow::setTitle" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-69-1"><a id="__codelineno-69-1" name="__codelineno-69-1" href="#__codelineno-69-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setTitle</span><span class="p">(</span><span class="n"><a href="../astring/">AString</a></span><span class="w"> </span><span class="n">title</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setTitle</span><span class="p">(</span><span class="n"><a href="../astring/">AString</a></span><span class="w"> </span><span class="n">title</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Changes window title.</p>
 <dl class="doxygen-dl">
@@ -4263,16 +4339,36 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <h3 AWindow::setTitlebar_ id="AWindow::setTitlebar">setTitlebar<a class="headerlink" href="#AWindow::setTitlebar" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-70-1"><a id="__codelineno-70-1" name="__codelineno-70-1" href="#__codelineno-70-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setTitlebar</span><span class="p">(</span><span class="n"><a href="../atitlebar/">ATitlebar</a></span><span class="o">*</span><span class="w"> </span><span class="n">titlebar</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setTitlebar</span><span class="p">(</span><span class="n"><a href="../atitlebar/">ATitlebar</a></span><span class="o">*</span><span class="w"> </span><span class="n">titlebar</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Registers the titlebar of this window. Called by <a href="../atitlebar/">ATitlebar</a> (implementation of <a href="../declarative_titlebar/"><code>declarative::Titlebar</code></a>).</p>
 <dl class="doxygen-dl">
 </dl>
 <div style="position:absolute;opacity:0">
+<h3 AWindow::setVsyncEnabled_ id="AWindow::setVsyncEnabled">setVsyncEnabled<a class="headerlink" href="#AWindow::setVsyncEnabled" title="Permanent link">#</a></h3>
+</div>
+<hr />
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">setVsyncEnabled</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">state</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Requests a change to the VSync state.</p>
+<dl class="doxygen-dl">
+<dt>Arguments</dt>
+<dd><div style="display: table">
+<div style="display: table-row">
+<b style="display: table-cell; padding-right: 6px"><code>state</code></b>
+<div style="display: table-cell"> `true` to enable VSync, `false` to disable it.</div>
+</div>
+</div></dd>
+</dl>
+<p>Each window applies the request at the start of its next frame. Until then,
+<a href="./#AWindow::isVsyncEnabled"><code>AWindow::isVsyncEnabled()</code></a> returns the previous state for that window.
+The requested state is shared by all <a href="../windows/">windows</a> using the same rendering backend.
+See <a href="../irenderingcontext/#IRenderingContext::setSwapInterval"><code>IRenderingContext::setSwapInterval()</code></a> for direct swap interval control.</p>
+<div style="position:absolute;opacity:0">
 <h3 AWindow::show_ id="AWindow::show">show<a class="headerlink" href="#AWindow::show" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-71-1"><a id="__codelineno-71-1" name="__codelineno-71-1" href="#__codelineno-71-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">show</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">show</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 </dl>
@@ -4286,45 +4382,6 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <details class="note">
 <summary><a href="../examples/">examples</a>/ui/minimal_ui_xmake/src/main.cpp</summary>
 <p><a href="../minimal-ui-template-xmake/">Minimal UI Template XMake</a> — Minimal UI boilerplate template XMake.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-72-1"><a id="__codelineno-72-1" name="__codelineno-72-1" href="#__codelineno-72-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
-</span><span id="__span-72-2"><a id="__codelineno-72-2" name="__codelineno-72-2" href="#__codelineno-72-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MainWindow.h&quot;</span>
-</span><span id="__span-72-3"><a id="__codelineno-72-3" name="__codelineno-72-3" href="#__codelineno-72-3"></a>
-</span><span id="__span-72-4"><a id="__codelineno-72-4" name="__codelineno-72-4" href="#__codelineno-72-4"></a><span class="n"><a href="../aui_entry/">AUI_ENTRY</a></span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-72-5"><a id="__codelineno-72-5" name="__codelineno-72-5" href="#__codelineno-72-5"></a><span class="hll"><span class="w">    </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">MainWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
-</span></span><span id="__span-72-6"><a id="__codelineno-72-6" name="__codelineno-72-6" href="#__codelineno-72-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-72-7"><a id="__codelineno-72-7" name="__codelineno-72-7" href="#__codelineno-72-7"></a><span class="p">};</span>
-</span></code></pre></div>
-</details>
-<details class="note">
-<summary><a href="../examples/">examples</a>/ui/<a href="../views/">views</a>/src/main.cpp</summary>
-<p><a href="../views-example/">Views Example</a> — All-in-one <a href="../views/">views</a> building example.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-73-1"><a id="__codelineno-73-1" name="__codelineno-73-1" href="#__codelineno-73-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ExampleWindow.h&quot;</span>
-</span><span id="__span-73-2"><a id="__codelineno-73-2" name="__codelineno-73-2" href="#__codelineno-73-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
-</span><span id="__span-73-3"><a id="__codelineno-73-3" name="__codelineno-73-3" href="#__codelineno-73-3"></a>
-</span><span id="__span-73-4"><a id="__codelineno-73-4" name="__codelineno-73-4" href="#__codelineno-73-4"></a><span class="n"><a href="../aui_entry/">AUI_ENTRY</a></span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-73-5"><a id="__codelineno-73-5" name="__codelineno-73-5" href="#__codelineno-73-5"></a><span class="hll"><span class="w">    </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">ExampleWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
-</span></span><span id="__span-73-6"><a id="__codelineno-73-6" name="__codelineno-73-6" href="#__codelineno-73-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-73-7"><a id="__codelineno-73-7" name="__codelineno-73-7" href="#__codelineno-73-7"></a><span class="p">}</span>
-</span></code></pre></div>
-</details>
-<details class="note">
-<summary><a href="../examples/">examples</a>/ui/<a href="../views/">views</a>/tests/LayoutManagerTest.cpp</summary>
-<p><a href="../views-example/">Views Example</a> — All-in-one <a href="../views/">views</a> building example.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-74-1"><a id="__codelineno-74-1" name="__codelineno-74-1" href="#__codelineno-74-1"></a><span class="k">public</span><span class="o">:</span>
-</span><span id="__span-74-2"><a id="__codelineno-74-2" name="__codelineno-74-2" href="#__codelineno-74-2"></a><span class="k">protected</span><span class="o">:</span>
-</span><span id="__span-74-3"><a id="__codelineno-74-3" name="__codelineno-74-3" href="#__codelineno-74-3"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">SetUp</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-74-4"><a id="__codelineno-74-4" name="__codelineno-74-4" href="#__codelineno-74-4"></a><span class="w">        </span><span class="n">UITest</span><span class="o">::</span><span class="n">SetUp</span><span class="p">();</span>
-</span><span id="__span-74-5"><a id="__codelineno-74-5" name="__codelineno-74-5" href="#__codelineno-74-5"></a><span class="hll"><span class="w">        </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">ExampleWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
-</span></span><span id="__span-74-6"><a id="__codelineno-74-6" name="__codelineno-74-6" href="#__codelineno-74-6"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-74-7"><a id="__codelineno-74-7" name="__codelineno-74-7" href="#__codelineno-74-7"></a>
-</span><span id="__span-74-8"><a id="__codelineno-74-8" name="__codelineno-74-8" href="#__codelineno-74-8"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">TearDown</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-74-9"><a id="__codelineno-74-9" name="__codelineno-74-9" href="#__codelineno-74-9"></a><span class="w">        </span><span class="n">UITest</span><span class="o">::</span><span class="n">TearDown</span><span class="p">();</span>
-</span><span id="__span-74-10"><a id="__codelineno-74-10" name="__codelineno-74-10" href="#__codelineno-74-10"></a><span class="w">    </span><span class="p">}</span>
-</span></code></pre></div>
-</details>
-<details class="note">
-<summary><a href="../examples/">examples</a>/ui/minimal_ui_assets_xmake/src/main.cpp</summary>
-<p><a href="../minimal-ui-template-xmake-with-assets/">Minimal UI Template XMake with Assets</a> — Minimal UI boilerplate template XMake with <a href="../aui-assets/">AUI Assets</a>.</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-75-1"><a id="__codelineno-75-1" name="__codelineno-75-1" href="#__codelineno-75-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
 </span><span id="__span-75-2"><a id="__codelineno-75-2" name="__codelineno-75-2" href="#__codelineno-75-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MainWindow.h&quot;</span>
 </span><span id="__span-75-3"><a id="__codelineno-75-3" name="__codelineno-75-3" href="#__codelineno-75-3"></a>
@@ -4335,35 +4392,74 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 </span></code></pre></div>
 </details>
 <details class="note">
-<summary><a href="../examples/">examples</a>/app/fractal/src/main.cpp</summary>
-<p><a href="../fractal-example/">Fractal Example</a> — Fractal viewer application demonstrating usage of custom shaders.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
-</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;FractalWindow.h&quot;</span>
+<summary><a href="../examples/">examples</a>/ui/<a href="../views/">views</a>/src/main.cpp</summary>
+<p><a href="../views-example/">Views Example</a> — All-in-one <a href="../views/">views</a> building example.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-76-1"><a id="__codelineno-76-1" name="__codelineno-76-1" href="#__codelineno-76-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;ExampleWindow.h&quot;</span>
+</span><span id="__span-76-2"><a id="__codelineno-76-2" name="__codelineno-76-2" href="#__codelineno-76-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
 </span><span id="__span-76-3"><a id="__codelineno-76-3" name="__codelineno-76-3" href="#__codelineno-76-3"></a>
 </span><span id="__span-76-4"><a id="__codelineno-76-4" name="__codelineno-76-4" href="#__codelineno-76-4"></a><span class="n"><a href="../aui_entry/">AUI_ENTRY</a></span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-76-5"><a id="__codelineno-76-5" name="__codelineno-76-5" href="#__codelineno-76-5"></a><span class="hll"><span class="w">    </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">FractalWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
+</span><span id="__span-76-5"><a id="__codelineno-76-5" name="__codelineno-76-5" href="#__codelineno-76-5"></a><span class="hll"><span class="w">    </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">ExampleWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
 </span></span><span id="__span-76-6"><a id="__codelineno-76-6" name="__codelineno-76-6" href="#__codelineno-76-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
 </span><span id="__span-76-7"><a id="__codelineno-76-7" name="__codelineno-76-7" href="#__codelineno-76-7"></a><span class="p">}</span>
 </span></code></pre></div>
 </details>
 <details class="note">
+<summary><a href="../examples/">examples</a>/ui/<a href="../views/">views</a>/tests/LayoutManagerTest.cpp</summary>
+<p><a href="../views-example/">Views Example</a> — All-in-one <a href="../views/">views</a> building example.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="k">public</span><span class="o">:</span>
+</span><span id="__span-77-2"><a id="__codelineno-77-2" name="__codelineno-77-2" href="#__codelineno-77-2"></a><span class="k">protected</span><span class="o">:</span>
+</span><span id="__span-77-3"><a id="__codelineno-77-3" name="__codelineno-77-3" href="#__codelineno-77-3"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">SetUp</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-77-4"><a id="__codelineno-77-4" name="__codelineno-77-4" href="#__codelineno-77-4"></a><span class="w">        </span><span class="n">UITest</span><span class="o">::</span><span class="n">SetUp</span><span class="p">();</span>
+</span><span id="__span-77-5"><a id="__codelineno-77-5" name="__codelineno-77-5" href="#__codelineno-77-5"></a><span class="hll"><span class="w">        </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">ExampleWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
+</span></span><span id="__span-77-6"><a id="__codelineno-77-6" name="__codelineno-77-6" href="#__codelineno-77-6"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-77-7"><a id="__codelineno-77-7" name="__codelineno-77-7" href="#__codelineno-77-7"></a>
+</span><span id="__span-77-8"><a id="__codelineno-77-8" name="__codelineno-77-8" href="#__codelineno-77-8"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">TearDown</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-77-9"><a id="__codelineno-77-9" name="__codelineno-77-9" href="#__codelineno-77-9"></a><span class="w">        </span><span class="n">UITest</span><span class="o">::</span><span class="n">TearDown</span><span class="p">();</span>
+</span><span id="__span-77-10"><a id="__codelineno-77-10" name="__codelineno-77-10" href="#__codelineno-77-10"></a><span class="w">    </span><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<details class="note">
+<summary><a href="../examples/">examples</a>/ui/minimal_ui_assets_xmake/src/main.cpp</summary>
+<p><a href="../minimal-ui-template-xmake-with-assets/">Minimal UI Template XMake with Assets</a> — Minimal UI boilerplate template XMake with <a href="../aui-assets/">AUI Assets</a>.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
+</span><span id="__span-78-2"><a id="__codelineno-78-2" name="__codelineno-78-2" href="#__codelineno-78-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MainWindow.h&quot;</span>
+</span><span id="__span-78-3"><a id="__codelineno-78-3" name="__codelineno-78-3" href="#__codelineno-78-3"></a>
+</span><span id="__span-78-4"><a id="__codelineno-78-4" name="__codelineno-78-4" href="#__codelineno-78-4"></a><span class="n"><a href="../aui_entry/">AUI_ENTRY</a></span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-78-5"><a id="__codelineno-78-5" name="__codelineno-78-5" href="#__codelineno-78-5"></a><span class="hll"><span class="w">    </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">MainWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
+</span></span><span id="__span-78-6"><a id="__codelineno-78-6" name="__codelineno-78-6" href="#__codelineno-78-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-78-7"><a id="__codelineno-78-7" name="__codelineno-78-7" href="#__codelineno-78-7"></a><span class="p">};</span>
+</span></code></pre></div>
+</details>
+<details class="note">
+<summary><a href="../examples/">examples</a>/app/fractal/src/main.cpp</summary>
+<p><a href="../fractal-example/">Fractal Example</a> — Fractal viewer application demonstrating usage of custom shaders.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
+</span><span id="__span-79-2"><a id="__codelineno-79-2" name="__codelineno-79-2" href="#__codelineno-79-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;FractalWindow.h&quot;</span>
+</span><span id="__span-79-3"><a id="__codelineno-79-3" name="__codelineno-79-3" href="#__codelineno-79-3"></a>
+</span><span id="__span-79-4"><a id="__codelineno-79-4" name="__codelineno-79-4" href="#__codelineno-79-4"></a><span class="n"><a href="../aui_entry/">AUI_ENTRY</a></span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-79-5"><a id="__codelineno-79-5" name="__codelineno-79-5" href="#__codelineno-79-5"></a><span class="hll"><span class="w">    </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">FractalWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
+</span></span><span id="__span-79-6"><a id="__codelineno-79-6" name="__codelineno-79-6" href="#__codelineno-79-6"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-79-7"><a id="__codelineno-79-7" name="__codelineno-79-7" href="#__codelineno-79-7"></a><span class="p">}</span>
+</span></code></pre></div>
+</details>
+<details class="note">
 <summary><a href="../examples/">examples</a>/app/minesweeper/src/main.cpp</summary>
 <p><a href="../minesweeper-game/">Minesweeper Game</a> — Minesweeper game implementation driven by <a href="../ass/">ass</a>.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-77-1"><a id="__codelineno-77-1" name="__codelineno-77-1" href="#__codelineno-77-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
-</span><span id="__span-77-2"><a id="__codelineno-77-2" name="__codelineno-77-2" href="#__codelineno-77-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MinesweeperWindow.h&quot;</span>
-</span><span id="__span-77-3"><a id="__codelineno-77-3" name="__codelineno-77-3" href="#__codelineno-77-3"></a>
-</span><span id="__span-77-4"><a id="__codelineno-77-4" name="__codelineno-77-4" href="#__codelineno-77-4"></a><span class="n"><a href="../aui_entry/">AUI_ENTRY</a></span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-77-5"><a id="__codelineno-77-5" name="__codelineno-77-5" href="#__codelineno-77-5"></a><span class="hll"><span class="w">    </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">MinesweeperWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
-</span></span><span id="__span-77-6"><a id="__codelineno-77-6" name="__codelineno-77-6" href="#__codelineno-77-6"></a>
-</span><span id="__span-77-7"><a id="__codelineno-77-7" name="__codelineno-77-7" href="#__codelineno-77-7"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
-</span><span id="__span-77-8"><a id="__codelineno-77-8" name="__codelineno-77-8" href="#__codelineno-77-8"></a><span class="p">}</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
+</span><span id="__span-80-2"><a id="__codelineno-80-2" name="__codelineno-80-2" href="#__codelineno-80-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&quot;MinesweeperWindow.h&quot;</span>
+</span><span id="__span-80-3"><a id="__codelineno-80-3" name="__codelineno-80-3" href="#__codelineno-80-3"></a>
+</span><span id="__span-80-4"><a id="__codelineno-80-4" name="__codelineno-80-4" href="#__codelineno-80-4"></a><span class="n"><a href="../aui_entry/">AUI_ENTRY</a></span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-80-5"><a id="__codelineno-80-5" name="__codelineno-80-5" href="#__codelineno-80-5"></a><span class="hll"><span class="w">    </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">MinesweeperWindow</span><span class="o">&gt;</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">show</span><span class="p">();</span>
+</span></span><span id="__span-80-6"><a id="__codelineno-80-6" name="__codelineno-80-6" href="#__codelineno-80-6"></a>
+</span><span id="__span-80-7"><a id="__codelineno-80-7" name="__codelineno-80-7" href="#__codelineno-80-7"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-80-8"><a id="__codelineno-80-8" name="__codelineno-80-8" href="#__codelineno-80-8"></a><span class="p">}</span>
 </span></code></pre></div>
 </details>
 <div style="position:absolute;opacity:0">
 <h3 AWindow::title_ id="AWindow::title">title<a class="headerlink" href="#AWindow::title" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-78-1"><a id="__codelineno-78-1" name="__codelineno-78-1" href="#__codelineno-78-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">title</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-81-1"><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">title</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Window title: shown by the OS in the titlebar, taskbar, window switcher and so on.</p>
 <dl class="doxygen-dl">
@@ -4371,14 +4467,14 @@ re-announced to the window manager on every layout; on win32 it may lag one resi
 <p>The window is the single source of truth for its title. To display the title inside the window (in a
 <a href="../declarative_titlebar/"><code>declarative::Titlebar</code></a> of an Extended or Borderless window), use <a href="../declarative_windowtitle/"><code>declarative::WindowTitle</code></a> or bind a label to
 this property:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-79-1"><a id="__codelineno-79-1" name="__codelineno-79-1" href="#__codelineno-79-1"></a><span class="n"><a href="../alabel/">Label</a></span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../aui_react/">AUI_REACT</a></span><span class="p">(</span><span class="o">*</span><span class="n">window</span><span class="o">-&gt;</span><span class="n">title</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="n"><a href="../alabel/">Label</a></span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="p">.</span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../aui_react/">AUI_REACT</a></span><span class="p">(</span><span class="o">*</span><span class="n">window</span><span class="o">-&gt;</span><span class="n">title</span><span class="p">())</span><span class="w"> </span><span class="p">}</span>
 </span></code></pre></div>
 <p><strong>Examples:</strong></p>
 <div style="position:absolute;opacity:0">
 <h3 AWindow::unmapPosition_ id="AWindow::unmapPosition">unmapPosition<a class="headerlink" href="#AWindow::unmapPosition" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-80-1"><a id="__codelineno-80-1" name="__codelineno-80-1" href="#__codelineno-80-1"></a><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">unmapPosition</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-83-1"><a id="__codelineno-83-1" name="__codelineno-83-1" href="#__codelineno-83-1"></a><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">unmapPosition</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">glm</span><span class="o">::</span><span class="n">ivec2</span><span class="o">&amp;</span><span class="w"> </span><span class="n">position</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Translates coordinates from the coordinate space of this window to the coordinate space of the monitor.</p>
 <dl class="doxygen-dl">
@@ -4396,7 +4492,7 @@ this property:</p>
 <h3 AWindow::windowIcon_ id="AWindow::windowIcon">windowIcon<a class="headerlink" href="#AWindow::windowIcon" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-81-1"><a id="__codelineno-81-1" name="__codelineno-81-1" href="#__codelineno-81-1"></a><span class="k">const</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n"><a href="../idrawable/">IDrawable</a></span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">windowIcon</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-84-1"><a id="__codelineno-84-1" name="__codelineno-84-1" href="#__codelineno-84-1"></a><span class="k">const</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n"><a href="../idrawable/">IDrawable</a></span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">windowIcon</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
@@ -4407,7 +4503,7 @@ to draw the icon in [`<a href="../declarative_titlebar/">declarative::Titlebar</
 <h3 AWindow::wrapViewToWindow_ id="AWindow::wrapViewToWindow">wrapViewToWindow<a class="headerlink" href="#AWindow::wrapViewToWindow" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-82-1"><a id="__codelineno-82-1" name="__codelineno-82-1" href="#__codelineno-82-1"></a><span class="k">static</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n">AWindow</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">wrapViewToWindow</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n"><a href="../aview/">AView</a></span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="n">Init</span><span class="w"> </span><span class="n">init</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-85-1"><a id="__codelineno-85-1" name="__codelineno-85-1" href="#__codelineno-85-1"></a><span class="k">static</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n">AWindow</span><span class="o">&gt;</span><span class="w"> </span><span class="n">AWindow</span><span class="o">::</span><span class="n">wrapViewToWindow</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n"><a href="../aview/">AView</a></span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">view</span><span class="p">,</span><span class="w"> </span><span class="n">Init</span><span class="w"> </span><span class="n">init</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Wraps your <a href="../aview/">AView</a> to window.</p>
 <dl class="doxygen-dl">

@@ -2294,6 +2294,10 @@ of dead processes; paired keys are kept.</p>
 <td>the DPI scale on top of the system one (<code>factor</code> or <code>reset</code>)</td>
 </tr>
 <tr>
+<td><code>window.vsync</code></td>
+<td>reads or sets vertical sync (<code>interval</code> or <code>enabled</code>)</td>
+</tr>
+<tr>
 <td><code>view.tree</code>, <code>view.find</code>, <code>view.properties</code></td>
 <td>inspect <a href="../views/">views</a>; <code>view.find</code> filters by <code>type</code>, <code>text</code>, <code>assName</code></td>
 </tr>
@@ -2387,6 +2391,12 @@ density while the window keeps its size in pixels, unless the contents no longer
 minimum size and stays like that after the scale goes back. <code>reset: true</code> returns to the system scale. It answers when the layout
 has settled, with <code>scalingFactor</code> and the resulting <code>dpi</code>. <code>window.list</code> and every <code>frames.frame</code> report
 <code>scalingFactor</code> too.</p>
+<p><code>window.vsync</code> without params answers <code>{ supported, interval }</code>: the swap interval of the window's rendering context,
+0 when vsync is off. <code>interval</code> (0, 1, 2...) or <code>enabled</code> sets it through <code><a href="../irenderingcontext/#IRenderingContext::setSwapInterval">IRenderingContext::setSwapInterval</a></code>; the
+context applies it when it paints the next frame, and the method answers once <code>swapInterval()</code> reports the new value.
+A context without swap control (<code>isVsyncSupported()</code> is false) answers <code>supported: false</code>, and setting it is an
+error. Measuring frame rates is the usual reason: with vsync on, the rate never goes above the refresh rate of the
+display.</p>
 <p>For three seconds after every command, each window shows a pink "this AUI application is being debugged/controlled
 remotely" banner at its top edge. Hover and click also leave a pink pointer on the screen for the same time (an arrow
 for the mouse, a circle for a finger, plus a ripple on click), so someone sitting in front of the application can see
