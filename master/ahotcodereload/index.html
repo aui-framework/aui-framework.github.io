@@ -1967,6 +1967,9 @@ replace older symbols with newer ones, it keeps them both in memory, so referenc
    actions or re-calling UI inflate routines <code>setContents</code>). See <a href="#setup">setup</a>.</li>
 <li>Do not modify struct or class layouts, function signatures; the system cannot reliably detect or adjust for such
    changes.</li>
+<li>C++20 coroutines: a coroutine started after the patch runs the new code, one already suspended finishes with the old
+   code (its frame has the old layout). To see the change, start the coroutine again in <code>patchEnd</code>.</li>
+<li><code>thread_local</code> variables can be changed in code, but a patch can't add a new one.</li>
 </ol>
 <div class="admonition success">
 <p class="admonition-title">What will change (in the new version of function)</p>

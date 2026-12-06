@@ -1286,6 +1286,15 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
         
           <li class="md-nav__item">
+  <a href="#ARemoteDebug::MessageBoxPolicy" class="md-nav__link">
+    <span class="md-ellipsis">
+      MessageBoxPolicy
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#ARemoteDebug::Options" class="md-nav__link">
     <span class="md-ellipsis">
       Options
@@ -1498,6 +1507,38 @@ For debugging.
 </td>
 <td>
 The code is needed for every connection, even from a client with a known key. For debugging.
+</td>
+</tr>
+</table>
+<hr />
+<div style="position:absolute;opacity:0">
+<h3 ARemoteDebug::MessageBoxPolicy id="ARemoteDebug::MessageBoxPolicy">MessageBoxPolicy<a class="headerlink" href="#ARemoteDebug::MessageBoxPolicy" title="Permanent link">#</a></h3>
+</div>
+<p><code>enum class ARemoteDebug::MessageBoxPolicy</code></p>
+<p>What happens to AMessageBox::show while the agent runs.</p>
+<table>
+<tr>
+<th>Constant</th>
+<th>Description</th>
+</tr>
+<tr>
+<td>
+<code class="language-cpp highlight"><span class="n">MessageBoxPolicy</span><span class="o">::</span><span class="n">NATIVE</span></code>
+</td>
+<td>
+The native message box, as without the agent. It blocks the thread that shows it until a person
+answers it, the UI thread included: remote control stops meanwhile. The default.
+</td>
+</tr>
+<tr>
+<td>
+<code class="language-cpp highlight"><span class="n">MessageBoxPolicy</span><span class="o">::</span><span class="n">ANSWER</span></code>
+</td>
+<td>
+Nothing is shown: the message box is answered at once and logged, and the client sees it with
+<code>messageBox.list</code>. The answer is the next one the client queued with <code>messageBox.answer</code>, otherwise the one
+that changes the least: OK for <a href="../abutton/">Button</a>::OK, Cancel for <a href="../abutton/">Button</a>::OK_CANCEL and <a href="../abutton/">Button</a>::YES_NO_CANCEL, No for
+<a href="../abutton/">Button</a>::YES_NO.
 </td>
 </tr>
 </table>
