@@ -1331,6 +1331,15 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
         
           <li class="md-nav__item">
+  <a href="#APathView::fileModifyTimeNanos" class="md-nav__link">
+    <span class="md-ellipsis">
+      fileModifyTimeNanos
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#APathView::filename" class="md-nav__link">
     <span class="md-ellipsis">
       filename
@@ -1655,10 +1664,25 @@ type of the file exists on this path.</p>
 </span></code></pre></div>
 </details>
 <div style="position:absolute;opacity:0">
+<h3 APathView::fileModifyTimeNanos_ id="APathView::fileModifyTimeNanos">fileModifyTimeNanos<a class="headerlink" href="#APathView::fileModifyTimeNanos" title="Permanent link">#</a></h3>
+</div>
+<hr />
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">nanoseconds</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">fileModifyTimeNanos</span><span class="p">()</span>
+</span></code></pre></div>
+<p>Modification time of the file in nanoseconds since the Unix epoch.</p>
+<dl class="doxygen-dl">
+<dt>Returns</dt>
+<dd>Nanoseconds since the epoch. If there's no file on this path, zero is returned, exactly as
+        `fileModifyTime()` reports it.</dd>
+</dl>
+<p><code>fileModifyTime()</code> has whole-second resolution, which is not enough to notice a file that changed twice within
+one second. This function exposes the nanosecond field of <code>stat()</code> where the platform provides it
+(<code>st_mtim</code>/<code>st_mtimespec</code>); on Windows the resolution is limited to 1 second.</p>
+<div style="position:absolute;opacity:0">
 <h3 APathView::filename_ id="APathView::filename">filename<a class="headerlink" href="#APathView::filename" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">filename</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">filename</span><span class="p">()</span>
 </span></code></pre></div>
 <p>File name.</p>
 <dl class="doxygen-dl">
@@ -1670,7 +1694,7 @@ type of the file exists on this path.</p>
 <h3 APathView::filenameWithoutExtension_ id="APathView::filenameWithoutExtension">filenameWithoutExtension<a class="headerlink" href="#APathView::filenameWithoutExtension" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">filenameWithoutExtension</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">filenameWithoutExtension</span><span class="p">()</span>
 </span></code></pre></div>
 <p>File name without extension.</p>
 <dl class="doxygen-dl">
@@ -1682,7 +1706,7 @@ type of the file exists on this path.</p>
 <h3 APathView::isAbsolute_ id="APathView::isAbsolute">isAbsolute<a class="headerlink" href="#APathView::isAbsolute" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isAbsolute</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isAbsolute</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Checks whether path absolute or not.</p>
 <dl class="doxygen-dl">
@@ -1693,7 +1717,7 @@ type of the file exists on this path.</p>
 <h3 APathView::isDirectoryExists_ id="APathView::isDirectoryExists">isDirectoryExists<a class="headerlink" href="#APathView::isDirectoryExists" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isDirectoryExists</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isDirectoryExists</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
@@ -1705,7 +1729,7 @@ not exists on this path.</p>
 <h3 APathView::isEffectivelyAccessible_ id="APathView::isEffectivelyAccessible">isEffectivelyAccessible<a class="headerlink" href="#APathView::isEffectivelyAccessible" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-14-1"><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isEffectivelyAccessible</span><span class="p">(</span><span class="n">AFileAccess</span><span class="w"> </span><span class="n">flags</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isEffectivelyAccessible</span><span class="p">(</span><span class="n">AFileAccess</span><span class="w"> </span><span class="n">flags</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Return true if the current process has specified access flags to path.</p>
 <dl class="doxygen-dl">
@@ -1719,7 +1743,7 @@ safer just to attempt the desired operation and handle any permission error that
 <h3 APathView::isRegularFileExists_ id="APathView::isRegularFileExists">isRegularFileExists<a class="headerlink" href="#APathView::isRegularFileExists" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isRegularFileExists</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isRegularFileExists</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
@@ -1731,22 +1755,22 @@ file does not exists on this path.</p>
 <details class="note">
 <summary><a href="../examples/">examples</a>/app/notes/src/main.cpp</summary>
 <p><a href="../notes-app/">Notes App</a> — Note taking app that demonstrates usage of AListModel, <a href="../aproperty/">AProperty</a>, user <a href="../data/">data</a> saving and loading.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-16-1"><a id="__codelineno-16-1" name="__codelineno-16-1" href="#__codelineno-16-1"></a><span class="w">    </span><span class="c1">/// [load]</span>
-</span><span id="__span-16-2"><a id="__codelineno-16-2" name="__codelineno-16-2" href="#__codelineno-16-2"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">load</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-16-3"><a id="__codelineno-16-3" name="__codelineno-16-3" href="#__codelineno-16-3"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-16-4"><a id="__codelineno-16-4" name="__codelineno-16-4" href="#__codelineno-16-4"></a><span class="hll"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="s">&quot;notes.json&quot;</span><span class="n">_path</span><span class="p">.</span><span class="n">isRegularFileExists</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
-</span></span><span id="__span-16-5"><a id="__codelineno-16-5" name="__codelineno-16-5" href="#__codelineno-16-5"></a><span class="hll"><span class="w">                </span><span class="k">return</span><span class="p">;</span>
-</span></span><span id="__span-16-6"><a id="__codelineno-16-6" name="__codelineno-16-6" href="#__codelineno-16-6"></a><span class="hll"><span class="w">            </span><span class="p">}</span>
-</span></span><span id="__span-16-7"><a id="__codelineno-16-7" name="__codelineno-16-7" href="#__codelineno-16-7"></a><span class="w">            </span><span class="n">aui</span><span class="o">::</span><span class="n">from_json</span><span class="p">(</span><span class="n"><a href="../ajson/">AJson</a></span><span class="o">::</span><span class="n">fromStream</span><span class="p">(</span><span class="n"><a href="../afileinputstream/">AFileInputStream</a></span><span class="p">(</span><span class="s">&quot;notes.json&quot;</span><span class="p">)),</span><span class="w"> </span><span class="n">mNotes</span><span class="p">);</span>
-</span><span id="__span-16-8"><a id="__codelineno-16-8" name="__codelineno-16-8" href="#__codelineno-16-8"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-16-9"><a id="__codelineno-16-9" name="__codelineno-16-9" href="#__codelineno-16-9"></a><span class="w">            </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Can&#39;t load notes: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="w">    </span><span class="c1">/// [load]</span>
+</span><span id="__span-17-2"><a id="__codelineno-17-2" name="__codelineno-17-2" href="#__codelineno-17-2"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="nf">load</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-17-3"><a id="__codelineno-17-3" name="__codelineno-17-3" href="#__codelineno-17-3"></a><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-17-4"><a id="__codelineno-17-4" name="__codelineno-17-4" href="#__codelineno-17-4"></a><span class="hll"><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="s">&quot;notes.json&quot;</span><span class="n">_path</span><span class="p">.</span><span class="n">isRegularFileExists</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span></span><span id="__span-17-5"><a id="__codelineno-17-5" name="__codelineno-17-5" href="#__codelineno-17-5"></a><span class="hll"><span class="w">                </span><span class="k">return</span><span class="p">;</span>
+</span></span><span id="__span-17-6"><a id="__codelineno-17-6" name="__codelineno-17-6" href="#__codelineno-17-6"></a><span class="hll"><span class="w">            </span><span class="p">}</span>
+</span></span><span id="__span-17-7"><a id="__codelineno-17-7" name="__codelineno-17-7" href="#__codelineno-17-7"></a><span class="w">            </span><span class="n">aui</span><span class="o">::</span><span class="n">from_json</span><span class="p">(</span><span class="n"><a href="../ajson/">AJson</a></span><span class="o">::</span><span class="n">fromStream</span><span class="p">(</span><span class="n"><a href="../afileinputstream/">AFileInputStream</a></span><span class="p">(</span><span class="s">&quot;notes.json&quot;</span><span class="p">)),</span><span class="w"> </span><span class="n">mNotes</span><span class="p">);</span>
+</span><span id="__span-17-8"><a id="__codelineno-17-8" name="__codelineno-17-8" href="#__codelineno-17-8"></a><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-17-9"><a id="__codelineno-17-9" name="__codelineno-17-9" href="#__codelineno-17-9"></a><span class="w">            </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Can&#39;t load notes: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
 </span></code></pre></div>
 </details>
 <div style="position:absolute;opacity:0">
 <h3 APathView::isRelative_ id="APathView::isRelative">isRelative<a class="headerlink" href="#APathView::isRelative" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-17-1"><a id="__codelineno-17-1" name="__codelineno-17-1" href="#__codelineno-17-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isRelative</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">isRelative</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Checks whether path absolute or not.</p>
 <dl class="doxygen-dl">
@@ -1757,7 +1781,7 @@ file does not exists on this path.</p>
 <h3 APathView::listDir_ id="APathView::listDir">listDir<a class="headerlink" href="#APathView::listDir" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="n"><a href="../adeque/">ADeque</a></span><span class="o">&lt;</span><span class="n"><a href="../apath/">APath</a></span><span class="o">&gt;</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">listDir</span><span class="p">(</span><span class="n">AFileListFlags</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AFileListFlags</span><span class="o">::</span><span class="n">DEFAULT_FLAGS</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n"><a href="../adeque/">ADeque</a></span><span class="o">&lt;</span><span class="n"><a href="../apath/">APath</a></span><span class="o">&gt;</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">listDir</span><span class="p">(</span><span class="n">AFileListFlags</span><span class="w"> </span><span class="n">f</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AFileListFlags</span><span class="o">::</span><span class="n">DEFAULT_FLAGS</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Get list of (by default) direct children of this folder. This function outputs paths including the path
        listDir was called on.
@@ -1771,7 +1795,7 @@ See also: <code>relativelyTo</code>.</p>
 <h3 APathView::makeDir_ id="APathView::makeDir">makeDir<a class="headerlink" href="#APathView::makeDir" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">makeDir</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">makeDir</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Create folder.</p>
 <dl class="doxygen-dl">
@@ -1782,7 +1806,7 @@ See also: <code>relativelyTo</code>.</p>
 <h3 APathView::makeDirs_ id="APathView::makeDirs">makeDirs<a class="headerlink" href="#APathView::makeDirs" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-20-1"><a id="__codelineno-20-1" name="__codelineno-20-1" href="#__codelineno-20-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">makeDirs</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">makeDirs</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Create all nonexistent folders on the path.</p>
 <dl class="doxygen-dl">
@@ -1793,7 +1817,7 @@ See also: <code>relativelyTo</code>.</p>
 <h3 APathView::operator_ id="APathView::operator">operator<a class="headerlink" href="#APathView::operator" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-21-1"><a id="__codelineno-21-1" name="__codelineno-21-1" href="#__codelineno-21-1"></a><span class="n"><a href="../apath/">APath</a></span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="k">operator</span><span class="p">(</span><span class="n"><a href="../astringview/">AStringView</a></span><span class="w"> </span><span class="n">filename</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n"><a href="../apath/">APath</a></span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="k">operator</span><span class="p">(</span><span class="n"><a href="../astringview/">AStringView</a></span><span class="w"> </span><span class="n">filename</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Path of the child element. Relevant only for folders.</p>
 <dl class="doxygen-dl">
@@ -1802,8 +1826,8 @@ See also: <code>relativelyTo</code>.</p>
 <div style="display: table-row">
 <b style="display: table-cell; padding-right: 6px"><code>filename</code></b>
 <div style="display: table-cell"> child to produce path to
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-22-1"><a id="__codelineno-22-1" name="__codelineno-22-1" href="#__codelineno-22-1"></a><span class="n"><a href="../astring/">AString</a></span><span class="w"> </span><span class="n">filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;file.txt&quot;</span><span class="p">;</span>
-</span><span id="__span-22-2"><a id="__codelineno-22-2" name="__codelineno-22-2" href="#__codelineno-22-2"></a><span class="n"><a href="../apath/">APath</a></span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;path&quot;</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s">&quot;to&quot;</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s">&quot;your&quot;</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">filename</span><span class="p">;</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n"><a href="../astring/">AString</a></span><span class="w"> </span><span class="n">filename</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;file.txt&quot;</span><span class="p">;</span>
+</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="n"><a href="../apath/">APath</a></span><span class="w"> </span><span class="n">path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;path&quot;</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s">&quot;to&quot;</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="s">&quot;your&quot;</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">filename</span><span class="p">;</span>
 </span></code></pre></div>
 Which would supplyValue into "path/to/your/file.txt"</div>
 </div>
@@ -1816,23 +1840,23 @@ Which would supplyValue into "path/to/your/file.txt"</div>
 <details class="note">
 <summary><a href="../examples/">examples</a>/7guis/cells/src/AST.cpp</summary>
 <p><a href="../7guis-cells/">7GUIs Cells</a> — Spreadsheet processor (Excel).</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="w">                    </span><span class="k">break</span><span class="p">;</span>
-</span><span id="__span-23-2"><a id="__codelineno-23-2" name="__codelineno-23-2" href="#__codelineno-23-2"></a><span class="w">                </span><span class="p">}</span>
-</span><span id="__span-23-3"><a id="__codelineno-23-3" name="__codelineno-23-3" href="#__codelineno-23-3"></a>
-</span><span id="__span-23-4"><a id="__codelineno-23-4" name="__codelineno-23-4" href="#__codelineno-23-4"></a><span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">got</span><span class="o">&lt;</span><span class="no">token</span><span class="o">::</span><span class="no">Plus</span><span class="o">&gt;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-23-5"><a id="__codelineno-23-5" name="__codelineno-23-5" href="#__codelineno-23-5"></a><span class="hll"><span class="w">                    </span><span class="n">handleBinaryOperator</span><span class="p">.</span><span class="k">operator</span><span class="p">()</span><span class="o">&lt;</span><span class="n">BinaryOperatorNodeImpl</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">plus</span><span class="o">&lt;&gt;&gt;&gt;</span><span class="p">(</span><span class="n">Priority</span><span class="o">::</span><span class="n">PLUS_MINUS</span><span class="p">);</span>
-</span></span><span id="__span-23-6"><a id="__codelineno-23-6" name="__codelineno-23-6" href="#__codelineno-23-6"></a><span class="w">                    </span><span class="k">break</span><span class="p">;</span>
-</span><span id="__span-23-7"><a id="__codelineno-23-7" name="__codelineno-23-7" href="#__codelineno-23-7"></a><span class="w">                </span><span class="p">}</span>
-</span><span id="__span-23-8"><a id="__codelineno-23-8" name="__codelineno-23-8" href="#__codelineno-23-8"></a>
-</span><span id="__span-23-9"><a id="__codelineno-23-9" name="__codelineno-23-9" href="#__codelineno-23-9"></a><span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">got</span><span class="o">&lt;</span><span class="no">token</span><span class="o">::</span><span class="no">Minus</span><span class="o">&gt;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-23-10"><a id="__codelineno-23-10" name="__codelineno-23-10" href="#__codelineno-23-10"></a><span class="hll"><span class="w">                    </span><span class="n">handleBinaryOperator</span><span class="p">.</span><span class="k">operator</span><span class="p">()</span><span class="o">&lt;</span><span class="n">BinaryOperatorNodeImpl</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">minus</span><span class="o">&lt;&gt;&gt;&gt;</span><span class="p">(</span><span class="n">Priority</span><span class="o">::</span><span class="n">PLUS_MINUS</span><span class="p">);</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-24-2"><a id="__codelineno-24-2" name="__codelineno-24-2" href="#__codelineno-24-2"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-24-3"><a id="__codelineno-24-3" name="__codelineno-24-3" href="#__codelineno-24-3"></a>
+</span><span id="__span-24-4"><a id="__codelineno-24-4" name="__codelineno-24-4" href="#__codelineno-24-4"></a><span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">got</span><span class="o">&lt;</span><span class="no">token</span><span class="o">::</span><span class="no">Plus</span><span class="o">&gt;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-24-5"><a id="__codelineno-24-5" name="__codelineno-24-5" href="#__codelineno-24-5"></a><span class="hll"><span class="w">                    </span><span class="n">handleBinaryOperator</span><span class="p">.</span><span class="k">operator</span><span class="p">()</span><span class="o">&lt;</span><span class="n">BinaryOperatorNodeImpl</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">plus</span><span class="o">&lt;&gt;&gt;&gt;</span><span class="p">(</span><span class="n">Priority</span><span class="o">::</span><span class="n">PLUS_MINUS</span><span class="p">);</span>
+</span></span><span id="__span-24-6"><a id="__codelineno-24-6" name="__codelineno-24-6" href="#__codelineno-24-6"></a><span class="w">                    </span><span class="k">break</span><span class="p">;</span>
+</span><span id="__span-24-7"><a id="__codelineno-24-7" name="__codelineno-24-7" href="#__codelineno-24-7"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-24-8"><a id="__codelineno-24-8" name="__codelineno-24-8" href="#__codelineno-24-8"></a>
+</span><span id="__span-24-9"><a id="__codelineno-24-9" name="__codelineno-24-9" href="#__codelineno-24-9"></a><span class="w">                </span><span class="k">case</span><span class="w"> </span><span class="no">got</span><span class="o">&lt;</span><span class="no">token</span><span class="o">::</span><span class="no">Minus</span><span class="o">&gt;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-24-10"><a id="__codelineno-24-10" name="__codelineno-24-10" href="#__codelineno-24-10"></a><span class="hll"><span class="w">                    </span><span class="n">handleBinaryOperator</span><span class="p">.</span><span class="k">operator</span><span class="p">()</span><span class="o">&lt;</span><span class="n">BinaryOperatorNodeImpl</span><span class="o">&lt;</span><span class="n">std</span><span class="o">::</span><span class="n">minus</span><span class="o">&lt;&gt;&gt;&gt;</span><span class="p">(</span><span class="n">Priority</span><span class="o">::</span><span class="n">PLUS_MINUS</span><span class="p">);</span>
 </span></span></code></pre></div>
 </details>
 <div style="position:absolute;opacity:0">
 <h3 APathView::parent_ id="APathView::parent">parent<a class="headerlink" href="#APathView::parent" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-24-1"><a id="__codelineno-24-1" name="__codelineno-24-1" href="#__codelineno-24-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">parent</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">parent</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
@@ -1843,21 +1867,21 @@ Which would supplyValue into "path/to/your/file.txt"</div>
 <details class="note">
 <summary><a href="../examples/">examples</a>/ui/<a href="../views/">views</a>/tests/LayoutManagerTest.cpp</summary>
 <p><a href="../views-example/">Views Example</a> — All-in-one <a href="../views/">views</a> building example.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-25-1"><a id="__codelineno-25-1" name="__codelineno-25-1" href="#__codelineno-25-1"></a><span class="w"> </span><span class="o">*/</span>
-</span><span id="__span-25-2"><a id="__codelineno-25-2" name="__codelineno-25-2" href="#__codelineno-25-2"></a><span class="n">TEST_F</span><span class="p">(</span><span class="n">UILayoutManager</span><span class="p">,</span><span class="w"> </span><span class="n">ButtonsAlignment</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-25-3"><a id="__codelineno-25-3" name="__codelineno-25-3" href="#__codelineno-25-3"></a><span class="w">    </span><span class="c1">// buttons column should be perfectly aligned</span>
-</span><span id="__span-25-4"><a id="__codelineno-25-4" name="__codelineno-25-4" href="#__codelineno-25-4"></a><span class="w">    </span><span class="n">By</span><span class="o">::</span><span class="n">name</span><span class="p">(</span><span class="s">&quot;Common button&quot;</span><span class="p">)</span>
-</span><span id="__span-25-5"><a id="__codelineno-25-5" name="__codelineno-25-5" href="#__codelineno-25-5"></a><span class="hll"><span class="w">        </span><span class="p">.</span><span class="n">parent</span><span class="p">()</span>
-</span></span><span id="__span-25-6"><a id="__codelineno-25-6" name="__codelineno-25-6" href="#__codelineno-25-6"></a><span class="w">        </span><span class="p">.</span><span class="n">allChildren</span><span class="p">()</span>
-</span><span id="__span-25-7"><a id="__codelineno-25-7" name="__codelineno-25-7" href="#__codelineno-25-7"></a><span class="w">        </span><span class="p">.</span><span class="n">check</span><span class="p">(</span><span class="n">leftRightAligned</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;elements should be perfectly aligned&quot;</span><span class="p">);</span>
-</span><span id="__span-25-8"><a id="__codelineno-25-8" name="__codelineno-25-8" href="#__codelineno-25-8"></a><span class="p">}</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="w"> </span><span class="o">*/</span>
+</span><span id="__span-26-2"><a id="__codelineno-26-2" name="__codelineno-26-2" href="#__codelineno-26-2"></a><span class="n">TEST_F</span><span class="p">(</span><span class="n">UILayoutManager</span><span class="p">,</span><span class="w"> </span><span class="n">ButtonsAlignment</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-26-3"><a id="__codelineno-26-3" name="__codelineno-26-3" href="#__codelineno-26-3"></a><span class="w">    </span><span class="c1">// buttons column should be perfectly aligned</span>
+</span><span id="__span-26-4"><a id="__codelineno-26-4" name="__codelineno-26-4" href="#__codelineno-26-4"></a><span class="w">    </span><span class="n">By</span><span class="o">::</span><span class="n">name</span><span class="p">(</span><span class="s">&quot;Common button&quot;</span><span class="p">)</span>
+</span><span id="__span-26-5"><a id="__codelineno-26-5" name="__codelineno-26-5" href="#__codelineno-26-5"></a><span class="hll"><span class="w">        </span><span class="p">.</span><span class="n">parent</span><span class="p">()</span>
+</span></span><span id="__span-26-6"><a id="__codelineno-26-6" name="__codelineno-26-6" href="#__codelineno-26-6"></a><span class="w">        </span><span class="p">.</span><span class="n">allChildren</span><span class="p">()</span>
+</span><span id="__span-26-7"><a id="__codelineno-26-7" name="__codelineno-26-7" href="#__codelineno-26-7"></a><span class="w">        </span><span class="p">.</span><span class="n">check</span><span class="p">(</span><span class="n">leftRightAligned</span><span class="p">(),</span><span class="w"> </span><span class="s">&quot;elements should be perfectly aligned&quot;</span><span class="p">);</span>
+</span><span id="__span-26-8"><a id="__codelineno-26-8" name="__codelineno-26-8" href="#__codelineno-26-8"></a><span class="p">}</span>
 </span></code></pre></div>
 </details>
 <div style="position:absolute;opacity:0">
 <h3 APathView::relativelyTo_ id="APathView::relativelyTo">relativelyTo<a class="headerlink" href="#APathView::relativelyTo" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-26-1"><a id="__codelineno-26-1" name="__codelineno-26-1" href="#__codelineno-26-1"></a><span class="n"><a href="../astring/">AString</a></span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">relativelyTo</span><span class="p">(</span><span class="n">APathView</span><span class="w"> </span><span class="n">dir</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n"><a href="../astring/">AString</a></span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">relativelyTo</span><span class="p">(</span><span class="n">APathView</span><span class="w"> </span><span class="n">dir</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Returns same path but without <code>dir</code></p>
 <dl class="doxygen-dl">
@@ -1876,7 +1900,7 @@ Which would supplyValue into "path/to/your/file.txt"</div>
 <h3 APathView::removeDirContentsRecursive_ id="APathView::removeDirContentsRecursive">removeDirContentsRecursive<a class="headerlink" href="#APathView::removeDirContentsRecursive" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-27-1"><a id="__codelineno-27-1" name="__codelineno-27-1" href="#__codelineno-27-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">removeDirContentsRecursive</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">removeDirContentsRecursive</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Delete directory contents (recursively).</p>
 <dl class="doxygen-dl">
@@ -1891,7 +1915,7 @@ removes all contained files (recursively) within that directory but does not rem
 <h3 APathView::removeFile_ id="APathView::removeFile">removeFile<a class="headerlink" href="#APathView::removeFile" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">removeFile</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">removeFile</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Delete file. Relevant for empty folders and regular files.</p>
 <dl class="doxygen-dl">
@@ -1906,7 +1930,7 @@ See also: <code><a href="../apath/">APath</a>::removeDirContentsRecursive()</cod
 <h3 APathView::removeFileRecursive_ id="APathView::removeFileRecursive">removeFileRecursive<a class="headerlink" href="#APathView::removeFileRecursive" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-29-1"><a id="__codelineno-29-1" name="__codelineno-29-1" href="#__codelineno-29-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">removeFileRecursive</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n">APathView</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">removeFileRecursive</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Delete files recursively, including itself.</p>
 <dl class="doxygen-dl">
@@ -1921,7 +1945,7 @@ first removes all its contents (recursively) before potentially deleting the dir
 <h3 APathView::systemSlashDirection_ id="APathView::systemSlashDirection">systemSlashDirection<a class="headerlink" href="#APathView::systemSlashDirection" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-30-1"><a id="__codelineno-30-1" name="__codelineno-30-1" href="#__codelineno-30-1"></a><span class="n"><a href="../astring/">AString</a></span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">systemSlashDirection</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="n"><a href="../astring/">AString</a></span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">systemSlashDirection</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Transforms this path to string with platform's native slashes.</p>
 <dl class="doxygen-dl">
@@ -1930,7 +1954,7 @@ first removes all its contents (recursively) before potentially deleting the dir
 <h3 APathView::touch_ id="APathView::touch">touch<a class="headerlink" href="#APathView::touch" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-31-1"><a id="__codelineno-31-1" name="__codelineno-31-1" href="#__codelineno-31-1"></a><span class="k">const</span><span class="w"> </span><span class="n">APathView</span><span class="o">&amp;</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">touch</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="k">const</span><span class="w"> </span><span class="n">APathView</span><span class="o">&amp;</span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">touch</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
@@ -1941,7 +1965,7 @@ first removes all its contents (recursively) before potentially deleting the dir
 <h3 APathView::withoutUppermostFolder_ id="APathView::withoutUppermostFolder">withoutUppermostFolder<a class="headerlink" href="#APathView::withoutUppermostFolder" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-32-1"><a id="__codelineno-32-1" name="__codelineno-32-1" href="#__codelineno-32-1"></a><span class="n"><a href="../apath/">APath</a></span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">withoutUppermostFolder</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-33-1"><a id="__codelineno-33-1" name="__codelineno-33-1" href="#__codelineno-33-1"></a><span class="n"><a href="../apath/">APath</a></span><span class="w"> </span><span class="n">APathView</span><span class="o">::</span><span class="n">withoutUppermostFolder</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Remove the uppermost folder from this path</p>
 <dl class="doxygen-dl">

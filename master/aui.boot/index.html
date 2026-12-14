@@ -2955,6 +2955,8 @@ of its dependencies:</p>
 <h2 id="cmake-commands">CMake commands<a class="headerlink" href="#cmake-commands" title="Permanent link">#</a></h2>
 <h3 id="auib_import">auib_import<a class="headerlink" href="#auib_import" title="Permanent link">#</a></h3>
 <p>If needed, downloads and compiles project. Adds an <code>IMPORTED</code> target. Built on top of <code>find_package</code>.</p>
+<p>The build of a dependency honours the <code>CMAKE_BUILD_PARALLEL_LEVEL</code> environment variable (see
+<code>cmake --build</code> documentation); when it's not set, the logical <a href="../core/">core</a> count is used.</p>
 <h4 id="signature">Signature<a class="headerlink" href="#signature" title="Permanent link">#</a></h4>
 <div class="language-cmake highlight"><pre><span></span><code><span id="__span-18-1"><a id="__codelineno-18-1" name="__codelineno-18-1" href="#__codelineno-18-1"></a><span class="nb">auib_import</span><span class="p">(</span><span class="s">&lt;PackageName&gt;</span><span class="w"> </span><span class="s">&lt;URL&gt;</span>
 </span><span id="__span-18-2"><a id="__codelineno-18-2" name="__codelineno-18-2" href="#__codelineno-18-2"></a><span class="w">            </span><span class="s">[ADD_SUBDIRECTORY]</span>
