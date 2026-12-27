@@ -1343,6 +1343,15 @@ We are migrating to a new documentation engine. Please report presentation issue
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#IAudioPlayer::fromUrlAsync" class="md-nav__link">
+    <span class="md-ellipsis">
+      fromUrlAsync
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#IAudioPlayer::loop" class="md-nav__link">
     <span class="md-ellipsis">
       loop
@@ -1557,10 +1566,21 @@ player instead, or use <code>fromUrl</code>.</p>
 <p>On sound stream read.</p>
 <h2 id="public-methods">Public Methods<a class="headerlink" href="#public-methods" title="Permanent link">#</a></h2>
 <div style="position:absolute;opacity:0">
+<h3 IAudioPlayer::fromUrlAsync_ id="IAudioPlayer::fromUrlAsync">fromUrlAsync<a class="headerlink" href="#IAudioPlayer::fromUrlAsync" title="Permanent link">#</a></h3>
+</div>
+<hr />
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">static</span><span class="w"> </span><span class="n"><a href="../afuture/">AFuture</a></span><span class="o">&lt;</span><span class="n">_</span><span class="o">&lt;</span><span class="n">IAudioPlayer</span><span class="o">&gt;&gt;</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">fromUrlAsync</span><span class="p">(</span><span class="n"><a href="../aurl/">AUrl</a></span><span class="w"> </span><span class="n">url</span><span class="p">)</span>
+</span></code></pre></div>
+<p>Loads <a href="../audio/">audio</a> asynchronously and creates a player on the calling thread.</p>
+<dl class="doxygen-dl">
+</dl>
+<p>The encoded source is kept for the lifetime of the player so that replay and looping need no further I/O.
+Await the result or subscribe to it; blocking the calling thread would prevent player creation.</p>
+<div style="position:absolute;opacity:0">
 <h3 IAudioPlayer::loop_ id="IAudioPlayer::loop">loop<a class="headerlink" href="#IAudioPlayer::loop" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">loop</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">bool</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">loop</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
@@ -1570,7 +1590,7 @@ player instead, or use <code>fromUrl</code>.</p>
 <h3 IAudioPlayer::onFinished_ id="IAudioPlayer::onFinished">onFinished<a class="headerlink" href="#IAudioPlayer::onFinished" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">onFinished</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">onFinished</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Called By <a href="../aaudiomixer/">AAudioMixer</a> when the playback is finished.</p>
 <dl class="doxygen-dl">
@@ -1580,7 +1600,7 @@ player instead, or use <code>fromUrl</code>.</p>
 <h3 IAudioPlayer::pause_ id="IAudioPlayer::pause">pause<a class="headerlink" href="#IAudioPlayer::pause" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">pause</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">pause</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Pauses <a href="../audio/">audio</a> playback keeping playback progress.</p>
 <dl class="doxygen-dl">
@@ -1589,7 +1609,7 @@ player instead, or use <code>fromUrl</code>.</p>
 <h3 IAudioPlayer::play_ id="IAudioPlayer::play">play<a class="headerlink" href="#IAudioPlayer::play" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">play</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">play</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Starts <a href="../audio/">audio</a> playback, if playback was previously paused, it will continue from where it was paused.</p>
 <dl class="doxygen-dl">
@@ -1598,7 +1618,7 @@ player instead, or use <code>fromUrl</code>.</p>
 <h3 IAudioPlayer::playbackStatus_ id="IAudioPlayer::playbackStatus">playbackStatus<a class="headerlink" href="#IAudioPlayer::playbackStatus" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">PlaybackStatus</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">playbackStatus</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">PlaybackStatus</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">playbackStatus</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
@@ -1608,7 +1628,7 @@ player instead, or use <code>fromUrl</code>.</p>
 <h3 IAudioPlayer::resamplerStream_ id="IAudioPlayer::resamplerStream">resamplerStream<a class="headerlink" href="#IAudioPlayer::resamplerStream" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n"><a href="../aoptional/">AOptional</a></span><span class="o">&lt;</span><span class="n">AAudioResampler</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">resamplerStream</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n"><a href="../aoptional/">AOptional</a></span><span class="o">&lt;</span><span class="n">AAudioResampler</span><span class="o">&gt;&amp;</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">resamplerStream</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Get resampled stream for playback.</p>
 <dl class="doxygen-dl">
@@ -1617,7 +1637,7 @@ player instead, or use <code>fromUrl</code>.</p>
 <h3 IAudioPlayer::setLoop_ id="IAudioPlayer::setLoop">setLoop<a class="headerlink" href="#IAudioPlayer::setLoop" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">setLoop</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">loop</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">setLoop</span><span class="p">(</span><span class="kt">bool</span><span class="w"> </span><span class="n">loop</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Set loop flag, is loop flag is true then <a href="../audio/">audio</a> playback wouldn't be stopped after it ends and
 sound stream would be rewind.</p>
@@ -1634,7 +1654,7 @@ sound stream would be rewind.</p>
 <h3 IAudioPlayer::setVolume_ id="IAudioPlayer::setVolume">setVolume<a class="headerlink" href="#IAudioPlayer::setVolume" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">setVolume</span><span class="p">(</span><span class="n">aui</span><span class="o">::</span><span class="n"><a href="../audio/">audio</a></span><span class="o">::</span><span class="n">VolumeLevel</span><span class="w"> </span><span class="n">volume</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">setVolume</span><span class="p">(</span><span class="n">aui</span><span class="o">::</span><span class="n"><a href="../audio/">audio</a></span><span class="o">::</span><span class="n">VolumeLevel</span><span class="w"> </span><span class="n">volume</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Set level of volume.</p>
 <dl class="doxygen-dl">
@@ -1650,7 +1670,7 @@ sound stream would be rewind.</p>
 <h3 IAudioPlayer::setVolumeSmoothing_ id="IAudioPlayer::setVolumeSmoothing">setVolumeSmoothing<a class="headerlink" href="#IAudioPlayer::setVolumeSmoothing" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">setVolumeSmoothing</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="w"> </span><span class="n">smoothing</span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">setVolumeSmoothing</span><span class="p">(</span><span class="n">std</span><span class="o">::</span><span class="n">chrono</span><span class="o">::</span><span class="n">milliseconds</span><span class="w"> </span><span class="n">smoothing</span><span class="p">)</span>
 </span></code></pre></div>
 <p>Sets the time over which volume changes are smoothed.</p>
 <dl class="doxygen-dl">
@@ -1661,7 +1681,7 @@ steps, e.g., by a fade timer. Zero applies volume changes instantly. Defaults to
 <h3 IAudioPlayer::stop_ id="IAudioPlayer::stop">stop<a class="headerlink" href="#IAudioPlayer::stop" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">stop</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">stop</span><span class="p">()</span>
 </span></code></pre></div>
 <p>Pauses <a href="../audio/">audio</a> playback without keeping playback progress.</p>
 <dl class="doxygen-dl">
@@ -1670,7 +1690,7 @@ steps, e.g., by a fade timer. Zero applies volume changes instantly. Defaults to
 <h3 IAudioPlayer::volume_ id="IAudioPlayer::volume">volume<a class="headerlink" href="#IAudioPlayer::volume" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">aui</span><span class="o">::</span><span class="n"><a href="../audio/">audio</a></span><span class="o">::</span><span class="n">VolumeLevel</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">volume</span><span class="p">()</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">aui</span><span class="o">::</span><span class="n"><a href="../audio/">audio</a></span><span class="o">::</span><span class="n">VolumeLevel</span><span class="w"> </span><span class="n">IAudioPlayer</span><span class="o">::</span><span class="n">volume</span><span class="p">()</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Returns</dt>

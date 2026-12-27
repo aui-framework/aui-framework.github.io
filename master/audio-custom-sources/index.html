@@ -1161,6 +1161,15 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
       
         <li class="md-nav__item">
+  <a href="#preparing-encoded-audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparing encoded audio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#decoding-packets" class="md-nav__link">
     <span class="md-ellipsis">
       Decoding packets
@@ -1424,6 +1433,15 @@ We are migrating to a new documentation engine. Please report presentation issue
 </li>
       
         <li class="md-nav__item">
+  <a href="#preparing-encoded-audio" class="md-nav__link">
+    <span class="md-ellipsis">
+      Preparing encoded audio
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#decoding-packets" class="md-nav__link">
     <span class="md-ellipsis">
       Decoding packets
@@ -1518,6 +1536,16 @@ player for each playback instead. A looping <code>fromUrl</code> player doesn't 
 <p><code>read</code> is called from the <a href="../audio/">audio</a> thread of the platform backend. It must be fast and must not block; do the heavy
 work (<a href="../network/">network</a>, decoding) elsewhere and keep a buffer.</p>
 </div>
+<h2 id="preparing-encoded-audio">Preparing encoded audio<a class="headerlink" href="#preparing-encoded-audio" title="Permanent link">#</a></h2>
+<p><code><a href="../isoundinputstream/#ISoundInputStream::prepare">ISoundInputStream::prepare</a></code> reads an encoded file asynchronously and returns a decoder factory. This is useful for a
+custom mixer or sequencer whose timing depends on opening a decoder immediately. The factory owns the encoded <a href="../data/">data</a>;
+each invocation creates a separate decoder at the beginning of the file.</p>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">co_await</span><span class="w"> </span><span class="n"><a href="../isoundinputstream/">ISoundInputStream</a></span><span class="o">::</span><span class="n">prepare</span><span class="p">(</span><span class="s">&quot;:sound/music.ogg&quot;</span><span class="p">);</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">first</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">source</span><span class="p">();</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="k">auto</span><span class="w"> </span><span class="n">second</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">source</span><span class="p">();</span>
+</span></code></pre></div>
+<p>Use <code><a href="../isoundinputstream/#ISoundInputStream::fromUrlAsync">ISoundInputStream::fromUrlAsync</a></code> to open a single decoder. If the encoded bytes are already available, pass their
+shared buffer to <code><a href="../isoundinputstream/#ISoundInputStream::fromBuffer">ISoundInputStream::fromBuffer</a></code>.</p>
 <h2 id="decoding-packets">Decoding packets<a class="headerlink" href="#decoding-packets" title="Permanent link">#</a></h2>
 <p><a href="../isoundpipe/">ISoundPipe</a> is an <a href="../isoundinputstream/">ISoundInputStream</a> that is also an <code><a href="../ioutputstream/">IOutputStream</a></code>: compressed packets are written to it, decoded
 samples are read from it. <code><a href="../aopussoundpipe/">AOpusSoundPipe</a></code> (Opus packets, 48000 Hz stereo) is an example, which is handy for voice
