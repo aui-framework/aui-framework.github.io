@@ -3001,7 +3001,9 @@ its sources:</p>
 <h4 id="config_only">CONFIG_ONLY<a class="headerlink" href="#config_only" title="Permanent link">#</a></h4>
 <p>Forces <code>find_package</code> to use the config mode only.</p>
 <h4 id="version">VERSION<a class="headerlink" href="#version" title="Permanent link">#</a></h4>
-<p>Commit hash, tag or branch name to <code>checkout</code>.</p>
+<p>Commit hash, tag or branch name to <code>checkout</code>. A dependency that was successfully downloaded before (its repo directory
+has the <code>FETCHED</code> flag) is used as is and is never re-checked-out or otherwise modified, even if it contains local
+changes.</p>
 <p>When no version is specified, AUI.Boot defaults to using the latest version from the main branch. Once AUI.Boot
 discovers and locks onto a version, <strong>it will never automatically update that version</strong>, even across rebuilds. If you
 specify a branch name in the <code>VERSION</code> parameter instead of a specific tag or commit, the same semantics take place.</p>
@@ -3403,6 +3405,13 @@ changes in this information, it produces a new <code>&lt;BUILD_SPECIFIER&gt;</co
   again.</li>
 <li><code>~/.aui/repo/&lt;PackageName&gt;-&lt;VERSION_OR_HASH&gt;/FETCHED</code> - indicates the latest download was successful.</li>
 </ul>
+<p>A directory with a <code>FETCHED</code> flag is never touched again: AUI.Boot performs no destructive actions (i.e., <code>reset
+--hard</code>, <code>checkout</code>, <code>clean</code>) on an already downloaded dependency, even if it contains local changes; the dependency is
+used as is. When a fetched repo has local modifications, AUI.Boot prints a notice suggesting to push them and repin
+<code>VERSION</code> to make the build reproducible. Changing <code>VERSION</code> resolves the dependency into its own repo directory, so an
+existing download is never mixed with another version. AUI.Boot also never operates on an enclosing git repository: when
+the cache directory resides inside a consumer project checkout, each downloaded dependency gets its own <code>.git</code> in its
+repo directory, no matter what.</p>
 <h3 id="auibuilds">~/.aui/builds<a class="headerlink" href="#auibuilds" title="Permanent link">#</a></h3>
 <ul>
 <li><code>~/.aui/builds/&lt;PackageName&gt;-&lt;BUILD_SPECIFIER&gt;</code> - <code>&lt;PackageName&gt;</code> build directory for that build configuration.
