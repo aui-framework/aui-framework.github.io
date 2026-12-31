@@ -336,6 +336,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -630,10 +679,10 @@ We are migrating to a new documentation engine. Please report presentation issue
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
         
           
-          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
             
   
   
@@ -646,8 +695,8 @@ We are migrating to a new documentation engine. Please report presentation issue
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
             <span class="md-nav__icon md-icon"></span>
             aui::core
           </label>
@@ -689,6 +738,29 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   <span class="md-ellipsis">
     Strings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Logging
     
   </span>
   
@@ -1865,7 +1937,7 @@ receiver's thread. All <a href="../aview/">AView</a> have this behaviour enabled
 connected to it.</p>
 <p>When called directly, slots follow standard C++ rules and syntax. However, through a signal-slot connection, any
 component can invoke a slot regardless of its accessibility level. Visibility scope matters only when creating
-connection (<a href="../aobject/#AObject::connect">AObject::connect</a>). This means a signal from one class can call a private slot in another unrelated class
+connection (<a href="../aobject/">AObject</a>::connect). This means a signal from one class can call a private slot in another unrelated class
 if connection is created within class itself (with access to its private/protected methods).</p>
 <p>Furthermore, slots can be defined as virtual functions, which have been found to be beneficial in practical
 application development.</p>
@@ -1906,7 +1978,7 @@ callbacks is well-justified for most applications, given its minimal performance
 </span><span id="__span-2-27"><a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="w">  </span><span class="n">_</span><span class="o">&lt;</span><span class="n">Counter</span><span class="o">&gt;</span><span class="w"> </span><span class="n">mCounter</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_new</span><span class="o">&lt;</span><span class="n">Counter</span><span class="o">&gt;</span><span class="p">();</span>
 </span><span id="__span-2-28"><a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a>
 </span><span id="__span-2-29"><a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">  </span><span class="kt">void</span><span class="w"> </span><span class="nf">printCounter</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;MyApp&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+</span><span id="__span-2-30"><a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;MyApp&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
 </span><span id="__span-2-31"><a id="__codelineno-2-31" name="__codelineno-2-31" href="#__codelineno-2-31"></a><span class="w">  </span><span class="p">}</span>
 </span><span id="__span-2-32"><a id="__codelineno-2-32" name="__codelineno-2-32" href="#__codelineno-2-32"></a><span class="p">};</span>
 </span><span id="__span-2-33"><a id="__codelineno-2-33" name="__codelineno-2-33" href="#__codelineno-2-33"></a>
@@ -1925,12 +1997,12 @@ callbacks is well-justified for most applications, given its minimal performance
 </span></code></pre></div></p>
 <p>Lambda can be used as a slot either:
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">connect</span><span class="p">(</span><span class="n">mCounter</span><span class="o">-&gt;</span><span class="n">valueChanged</span><span class="p">,</span><span class="w"> </span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;MyApp&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">  </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;MyApp&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="p">});</span>
 </span></code></pre></div></p>
 <p>As with methods, <code>this</code> can be omitted:
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">connect</span><span class="p">(</span><span class="n">mCounter</span><span class="o">-&gt;</span><span class="n">valueChanged</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="kt">int</span><span class="w"> </span><span class="n">value</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;MyApp&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">  </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;MyApp&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">value</span><span class="p">;</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p">});</span>
 </span></code></pre></div></p>
 <h2 id="ui-example">UI example<a class="headerlink" href="#ui-example" title="Permanent link">#</a></h2>
@@ -1938,7 +2010,7 @@ callbacks is well-justified for most applications, given its minimal performance
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">mOkButton</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_new</span><span class="o">&lt;</span><span class="n"><a href="../abutton/">AButton</a></span><span class="o">&gt;</span><span class="p">(</span><span class="s">&quot;OK&quot;</span><span class="p">);</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="p">...</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="n">connect</span><span class="p">(</span><span class="n">mOkButton</span><span class="o">-&gt;</span><span class="n">clicked</span><span class="p">,</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// the signal is connected to &quot;this&quot; object</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Example&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;The button was clicked&quot;</span><span class="p">;</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Example&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;The button was clicked&quot;</span><span class="p">;</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="p">});</span>
 </span></code></pre></div></p>
 <div class="admonition bug">
@@ -2032,7 +2104,7 @@ have small handy functions, so lets add <code>increase</code> method to our coun
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_new</span><span class="o">&lt;</span><span class="n"><a href="../atextfield/">ATextField</a></span><span class="o">&gt;</span><span class="p">();</span>
 </span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="p">...</span>
 </span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="n">connect</span><span class="p">(</span><span class="n">view</span><span class="o">-&gt;</span><span class="n">keyPressed</span><span class="p">,</span><span class="w"> </span><span class="p">[](</span><span class="n">AInput</span><span class="o">::</span><span class="n">Key</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// the signal is connected to &quot;this&quot; object</span>
-</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Example&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Key was pressed: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Example&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Key was pressed: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">k</span><span class="p">;</span>
 </span><span id="__span-12-5"><a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="p">});</span>
 </span></code></pre></div></p>
 <p>The <a href="../signals/">signals</a> and slots mechanism is type safe: The signature of a signal must match the signature of the receiving
@@ -2040,7 +2112,7 @@ slot. Also, a slot may have a shorter signature than the signal it receives beca
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="n">view</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_new</span><span class="o">&lt;</span><span class="n"><a href="../atextfield/">ATextField</a></span><span class="o">&gt;</span><span class="p">();</span>
 </span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="p">...</span>
 </span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="n">connect</span><span class="p">(</span><span class="n">view</span><span class="o">-&gt;</span><span class="n">keyPressed</span><span class="p">,</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// the signal is connected to &quot;this&quot; object</span>
-</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Example&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Key was pressed&quot;</span><span class="p">;</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Example&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Key was pressed&quot;</span><span class="p">;</span>
 </span><span id="__span-13-5"><a id="__codelineno-13-5" name="__codelineno-13-5" href="#__codelineno-13-5"></a><span class="p">});</span>
 </span></code></pre></div></p>
 <h2 id="differences-between-qt-and-aui-implementation">Differences between Qt and AUI implementation<a class="headerlink" href="#differences-between-qt-and-aui-implementation" title="Permanent link">#</a></h2>
@@ -2105,6 +2177,26 @@ slot. Also, a slot may have a shorter signature than the signal it receives beca
 <div class="grid cards">
 <ul>
 <li>
+<p><strong><a href="../emit/">emit</a></strong></p>
+<hr />
+<p><a href="../asignal/">emits</a> the specified signal in context of <code>this</code> object.</p>
+</li>
+<li>
+<p><strong><a href="../aui_emit_foreign/">AUI_EMIT_FOREIGN</a></strong></p>
+<hr />
+<p><a href="../asignal/">emits</a> the specified signal in context of specified object.</p>
+</li>
+<li>
+<p><strong><a href="../aabstractsignal/">AAbstractSignal</a></strong></p>
+<hr />
+<p>Base class for signal.</p>
+</li>
+<li>
+<p><strong><a href="../signals/">signals</a></strong></p>
+<hr />
+<p>A signal declaration.</p>
+</li>
+<li>
 <p><strong><a href="../me/">me</a></strong></p>
 <hr />
 <p>Passes the current class and type of the current class separated by comma. It's convenient to use with the
@@ -2120,26 +2212,6 @@ slot. Also, a slot may have a shorter signature than the signal it receives beca
 <p><strong><a href="../aui_emit_foreign_signal/">AUI_EMIT_FOREIGN_SIGNAL</a></strong></p>
 <hr />
 <p>Emits a signal of a foreign object.</p>
-</li>
-<li>
-<p><strong><a href="../signals/">signals</a></strong></p>
-<hr />
-<p>A signal declaration.</p>
-</li>
-<li>
-<p><strong><a href="../aabstractsignal/">AAbstractSignal</a></strong></p>
-<hr />
-<p>Base class for signal.</p>
-</li>
-<li>
-<p><strong><a href="../emit/">emit</a></strong></p>
-<hr />
-<p><a href="../asignal/">emits</a> the specified signal in context of <code>this</code> object.</p>
-</li>
-<li>
-<p><strong><a href="../aui_emit_foreign/">AUI_EMIT_FOREIGN</a></strong></p>
-<hr />
-<p><a href="../asignal/">emits</a> the specified signal in context of specified object.</p>
 </li>
 </ul>
 </div>

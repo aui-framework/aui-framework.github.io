@@ -332,6 +332,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -1449,33 +1498,33 @@ allocation. AStaticVector could not contain more than maxSize elements.</p>
 
 <p><strong>Examples:</strong></p>
 <details class="note">
-<summary><a href="../examples/">examples</a>/7guis/cells/src/AST.cpp</summary>
+<summary><a href="../examples/">examples</a>/7guis/cells/src/main.cpp</summary>
 <p><a href="../7guis-cells/">7GUIs Cells</a> — Spreadsheet processor (Excel).</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">            </span><span class="c1">// should assign it to some operator</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">binaryOperators</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ranges</span><span class="o">::</span><span class="n"><a href="../views/">views</a></span><span class="o">::</span><span class="n">reverse</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">op</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">                    </span><span class="n">o</span><span class="p">.</span><span class="n">op</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">temporaryValue</span><span class="p">);</span>
-</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="hll"><span class="w">                    </span><span class="n"><a href="../aui_assert/">AUI_ASSERT</a></span><span class="p">(</span><span class="n">binaryOperators</span><span class="p">.</span><span class="n">first</span><span class="p">().</span><span class="n">owning</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span>
-</span></span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="hll"><span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">binaryOperators</span><span class="p">.</span><span class="n">first</span><span class="p">().</span><span class="n">owning</span><span class="p">);</span>
-</span></span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">                </span><span class="p">}</span>
-</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a><span class="w">            </span><span class="p">}</span>
-</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="w"> </span><span class="p">{};</span>
-</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="p">}</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="w">                      </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../astring/">AString</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n"><a href="../aview/">AView</a></span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n"><a href="../alabel/">Label</a></span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;{}&quot;</span><span class="n">_format</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a><span class="w">                      </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">formula</span><span class="o">::</span><span class="n">Range</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n"><a href="../aview/">AView</a></span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n"><a href="../alabel/">Label</a></span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;#RANGE?&quot;</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">},</span>
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a><span class="w">                    </span><span class="p">},</span>
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a><span class="w">                    </span><span class="n">v</span><span class="p">));</span>
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a><span class="hll"><span class="w">            </span><span class="n">connect</span><span class="p">(</span><span class="n">getViews</span><span class="p">().</span><span class="n">first</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">clicked</span><span class="p">,</span><span class="w"> </span><span class="n"><a href="../me/">me</a></span><span class="o">::</span><span class="n">inflateEditor</span><span class="p">);</span>
+</span></span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a><span class="w">        </span><span class="p">});</span>
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">inflateEditor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-10"><a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a><span class="w">        </span><span class="n">mState</span><span class="o">-&gt;</span><span class="n">currentExpression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mCell</span><span class="p">.</span><span class="n">expression</span><span class="p">;</span>
 </span></code></pre></div>
 </details>
 <details class="note">
-<summary><a href="../examples/">examples</a>/7guis/cells/src/main.cpp</summary>
+<summary><a href="../examples/">examples</a>/7guis/cells/src/AST.cpp</summary>
 <p><a href="../7guis-cells/">7GUIs Cells</a> — Spreadsheet processor (Excel).</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">                      </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../astring/">AString</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n"><a href="../aview/">AView</a></span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n"><a href="../alabel/">Label</a></span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;{}&quot;</span><span class="n">_format</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">                      </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">formula</span><span class="o">::</span><span class="n">Range</span><span class="o">&amp;</span><span class="w"> </span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="o">-&gt;</span><span class="w"> </span><span class="n">_</span><span class="o">&lt;</span><span class="n"><a href="../aview/">AView</a></span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n"><a href="../alabel/">Label</a></span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;#RANGE?&quot;</span><span class="w"> </span><span class="p">};</span><span class="w"> </span><span class="p">},</span>
-</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">                    </span><span class="p">},</span>
-</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">                    </span><span class="n">v</span><span class="p">));</span>
-</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="hll"><span class="w">            </span><span class="n">connect</span><span class="p">(</span><span class="n">getViews</span><span class="p">().</span><span class="n">first</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">clicked</span><span class="p">,</span><span class="w"> </span><span class="n"><a href="../me/">me</a></span><span class="o">::</span><span class="n">inflateEditor</span><span class="p">);</span>
-</span></span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="w">        </span><span class="p">});</span>
-</span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>
-</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">inflateEditor</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">        </span><span class="n">mState</span><span class="o">-&gt;</span><span class="n">currentExpression</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mCell</span><span class="p">.</span><span class="n">expression</span><span class="p">;</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="w">            </span><span class="c1">// should assign it to some operator</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="o">&amp;</span><span class="w"> </span><span class="n">o</span><span class="w"> </span><span class="o">:</span><span class="w"> </span><span class="n">binaryOperators</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">ranges</span><span class="o">::</span><span class="n"><a href="../views/">views</a></span><span class="o">::</span><span class="n">reverse</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">o</span><span class="p">.</span><span class="n">op</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="k">nullptr</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="w">                    </span><span class="n">o</span><span class="p">.</span><span class="n">op</span><span class="o">-&gt;</span><span class="n">right</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">temporaryValue</span><span class="p">);</span>
+</span><span id="__span-4-5"><a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="hll"><span class="w">                    </span><span class="n"><a href="../aui_assert/">AUI_ASSERT</a></span><span class="p">(</span><span class="n">binaryOperators</span><span class="p">.</span><span class="n">first</span><span class="p">().</span><span class="n">owning</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="k">nullptr</span><span class="p">);</span>
+</span></span><span id="__span-4-6"><a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a><span class="hll"><span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">move</span><span class="p">(</span><span class="n">binaryOperators</span><span class="p">.</span><span class="n">first</span><span class="p">().</span><span class="n">owning</span><span class="p">);</span>
+</span></span><span id="__span-4-7"><a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a><span class="w">                </span><span class="p">}</span>
+</span><span id="__span-4-8"><a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-4-9"><a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="w"> </span><span class="p">{};</span>
+</span><span id="__span-4-10"><a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a><span class="w">        </span><span class="p">}</span>
 </span></code></pre></div>
 </details>
 <details class="note">
@@ -1559,7 +1608,7 @@ allocation. AStaticVector could not contain more than maxSize elements.</p>
 </div>
 </div></dd>
 <dt>Returns</dt>
-<dd><a href="../">index</a> of the specified element. If element is not found, std::nullopt is returned.</dd>
+<dd><a href="../migration/7-to-8/">index</a> of the specified element. If element is not found, std::nullopt is returned.</dd>
 </dl>
 <div style="position:absolute;opacity:0">
 <h3 AStaticVector::insertAll_ id="AStaticVector::insertAll">insertAll<a class="headerlink" href="#AStaticVector::insertAll" title="Permanent link">#</a></h3>
@@ -1714,21 +1763,21 @@ allocation. AStaticVector could not contain more than maxSize elements.</p>
 <h3 AStaticVector::removeAt_ id="AStaticVector::removeAt">removeAt<a class="headerlink" href="#AStaticVector::removeAt" title="Permanent link">#</a></h3>
 </div>
 <hr />
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AStaticVector</span><span class="o">::</span><span class="n">removeAt</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n"><a href="../">index</a></span><span class="p">)</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-19-1"><a id="__codelineno-19-1" name="__codelineno-19-1" href="#__codelineno-19-1"></a><span class="kt">void</span><span class="w"> </span><span class="n">AStaticVector</span><span class="o">::</span><span class="n">removeAt</span><span class="p">(</span><span class="kt">size_t</span><span class="w"> </span><span class="n"><a href="../migration/7-to-8/">index</a></span><span class="p">)</span>
 </span></code></pre></div>
 <dl class="doxygen-dl">
 <dt>Arguments</dt>
 <dd><div style="display: table">
 <div style="display: table-row">
-<b style="display: table-cell; padding-right: 6px"><code><a href="../">index</a></code></b>
-<div style="display: table-cell"> <a href="../">index</a> of the element.</div>
+<b style="display: table-cell; padding-right: 6px"><code><a href="../migration/7-to-8/">index</a></code></b>
+<div style="display: table-cell"> <a href="../migration/7-to-8/">index</a> of the element.</div>
 </div>
 </div></dd>
 </dl>
 <p>Removes element at the specified index.</p>
 <dl>
   <dt><b>Sneaky assertions</b></dt>
-  <dd><code><a href="../">index</a></code> points to the existing element.</dd>
+  <dd><code><a href="../migration/7-to-8/">index</a></code> points to the existing element.</dd>
 </dl>
 <div style="position:absolute;opacity:0">
 <h3 AStaticVector::removeFirst_ id="AStaticVector::removeFirst">removeFirst<a class="headerlink" href="#AStaticVector::removeFirst" title="Permanent link">#</a></h3>

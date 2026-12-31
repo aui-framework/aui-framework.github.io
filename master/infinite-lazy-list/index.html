@@ -332,6 +332,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -1449,8 +1498,8 @@ generalization that suits your project's needs.</p>
 </span><span id="__span-1-30"><a id="__codelineno-1-30" name="__codelineno-1-30"></a><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">newState</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="c1">// we&#39;re interested in transitions to true state only.</span>
 </span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31"></a><span class="w">            </span><span class="k">return</span><span class="p">;</span>
 </span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32"></a><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33"></a><span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">loadFrom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="o">-&gt;</span><span class="n">items</span><span class="o">-&gt;</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="c1">// base <a href="../">index</a> to load from.</span>
-</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34"></a><span class="w">        </span><span class="n">state</span><span class="o">-&gt;</span><span class="n">asyncTasks</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n">async</span><span class="p">([</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">loadFrom</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33"></a><span class="w">        </span><span class="k">auto</span><span class="w"> </span><span class="n">loadFrom</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">state</span><span class="o">-&gt;</span><span class="n">items</span><span class="o">-&gt;</span><span class="n">size</span><span class="p">();</span><span class="w"> </span><span class="c1">// base <a href="../migration/7-to-8/">index</a> to load from.</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34"></a><span class="w">        </span><span class="n">state</span><span class="o">-&gt;</span><span class="n">asyncTasks</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n"><a href="../migration/7-to-8/async/">async</a></span><span class="p">([</span><span class="n">state</span><span class="p">,</span><span class="w"> </span><span class="n">loadFrom</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35"></a><span class="w">            </span><span class="c1">// perform &quot;loading&quot; task on a worker thread.</span>
 </span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36"></a>
 </span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37"></a><span class="w">            </span><span class="n"><a href="../athread/">AThread</a></span><span class="o">::</span><span class="n">sleep</span><span class="p">(</span><span class="mi">500</span><span class="n">ms</span><span class="p">);</span><span class="w"> </span><span class="c1">// imitate hard work here</span>

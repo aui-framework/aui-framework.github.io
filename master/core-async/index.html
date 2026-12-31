@@ -336,6 +336,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -630,10 +679,10 @@ We are migrating to a new documentation engine. Please report presentation issue
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
         
           
-          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
             
   
   
@@ -646,8 +695,8 @@ We are migrating to a new documentation engine. Please report presentation issue
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
             <span class="md-nav__icon md-icon"></span>
             aui::core
           </label>
@@ -689,6 +738,29 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   <span class="md-ellipsis">
     Strings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Logging
     
   </span>
   
@@ -1927,12 +1999,12 @@ returns. <code>*future</code> (or <code>future-&gt;get()</code>) blocks until th
 <span class="normal"><a href="#__codelineno-0-15">15</a></span>
 <span class="normal"><a href="#__codelineno-0-16">16</a></span>
 <span class="normal"><a href="#__codelineno-0-17">17</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1"></a><span class="k">auto</span><span class="w"> </span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_new</span><span class="o">&lt;</span><span class="kt">bool</span><span class="o">&gt;</span><span class="p">(</span><span class="nb">false</span><span class="p">);</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">v8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n">async</span><span class="p">([</span><span class="n">b</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2"></a><span class="k">auto</span><span class="w"> </span><span class="n">v8</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n"><a href="../migration/7-to-8/async/">async</a></span><span class="p">([</span><span class="n">b</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3"></a><span class="w">    </span><span class="n"><a href="../athread/">AThread</a></span><span class="o">::</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="n">ms</span><span class="p">);</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4"></a><span class="w">    </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
 </span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
 </span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6"></a><span class="p">});</span>
-</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="k">auto</span><span class="w"> </span><span class="n">v1231</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n">async</span><span class="p">([</span><span class="n">b</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-7"><a id="__codelineno-0-7" name="__codelineno-0-7"></a><span class="k">auto</span><span class="w"> </span><span class="n">v1231</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n"><a href="../migration/7-to-8/async/">async</a></span><span class="p">([</span><span class="n">b</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-8"><a id="__codelineno-0-8" name="__codelineno-0-8"></a><span class="w">    </span><span class="n"><a href="../athread/">AThread</a></span><span class="o">::</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="n">ms</span><span class="p">);</span>
 </span><span id="__span-0-9"><a id="__codelineno-0-9" name="__codelineno-0-9"></a><span class="w">    </span><span class="o">*</span><span class="n">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">true</span><span class="p">;</span>
 </span><span id="__span-0-10"><a id="__codelineno-0-10" name="__codelineno-0-10"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mf">1231.f</span><span class="p">;</span>
@@ -1947,10 +2019,10 @@ returns. <code>*future</code> (or <code>future-&gt;get()</code>) blocks until th
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
 <p>A task lives as long as its <a href="../afuture/">AFuture</a>. If you drop the future (for example by not storing the return value of
-<code>async</code>), the task is cancelled. Store the future in a field or hand it to an <a href="../aasyncholder/">AAsyncHolder</a>.</p>
+<code><a href="../migration/7-to-8/async/">async</a></code>), the task is cancelled. Store the future in a field or hand it to an <a href="../aasyncholder/">AAsyncHolder</a>.</p>
 </div>
 <p>Spell the captures out. A task that captures <code>this</code>, a raw pointer or a reference may still be running when that
-object is destroyed, see <a href="#cancelling">Cancelling</a>. <code><a href="../aui_threadpool_x/">AUI_THREADPOOL_X</a> [captures] { ... }</code> is the same as <code>async</code> in
+object is destroyed, see <a href="#cancelling">Cancelling</a>. <code><a href="../aui_threadpool_x/">AUI_THREADPOOL_X</a> [captures] { ... }</code> is the same as <code><a href="../migration/7-to-8/async/">async</a></code> in
 the form of a macro.</p>
 <p><code><a href="../aui_threadpool/">AUI_THREADPOOL</a> { ... }</code> is deprecated: its capture is <code>[=]</code>, which captures <code>this</code> without saying so.</p>
 <h2 id="receiving-the-result-without-blocking">Receiving the result without blocking<a class="headerlink" href="#receiving-the-result-without-blocking" title="Permanent link">#</a></h2>
@@ -1958,7 +2030,7 @@ the form of a macro.</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">class</span><span class="w"> </span><span class="nc">Downloader</span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n"><a href="../aobject/">AObject</a></span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">public</span><span class="o">:</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="kt">void</span><span class="w"> </span><span class="n">start</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="n">mAsync</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n">async</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">        </span><span class="n">mAsync</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n"><a href="../migration/7-to-8/async/">async</a></span><span class="p">([]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-5"><a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">heavyComputation</span><span class="p">();</span>
 </span><span id="__span-1-6"><a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="w">        </span><span class="p">}).</span><span class="n">onValue</span><span class="p">([</span><span class="k">this</span><span class="p">](</span><span class="kt">int</span><span class="w"> </span><span class="n">result</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-7"><a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="w">            </span><span class="c1">// callback thread is not specified, so jump to the UI thread when touching <a href="../views/">views</a></span>
@@ -1966,7 +2038,7 @@ the form of a macro.</p>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">                </span><span class="n">mResult</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="p">;</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">            </span><span class="p">});</span>
 </span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">        </span><span class="p">}).</span><span class="n">onException</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">            </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;Downloader&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Failed: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
+</span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">            </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;Downloader&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Failed: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">        </span><span class="p">});</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-1-15"><a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>
@@ -1989,7 +2061,7 @@ deprecated: nothing owns what it posts, and its <code>[=]</code> captures <code>
 <h2 id="running-code-on-a-particular-thread">Running code on a particular thread<a class="headerlink" href="#running-code-on-a-particular-thread" title="Permanent link">#</a></h2>
 <p><a href="../aabstractthread/#AAbstractThread::async"><code>AAbstractThread::async()</code></a> runs a lambda on a given thread and returns an <a href="../afuture/">AFuture</a> of its result. The usual target is
 the UI thread, from a worker or a <a href="../network/">network</a> callback:</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n"><a href="../afuture/">AFuture</a></span><span class="o">&lt;</span><span class="n"><a href="../astring/">AString</a></span><span class="o">&gt;</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../athread/">AThread</a></span><span class="o">::</span><span class="n">main</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">async</span><span class="p">([</span><span class="k">this</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">mLabel</span><span class="o">-&gt;</span><span class="n">text</span><span class="p">();</span><span class="w"> </span><span class="p">});</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="n"><a href="../afuture/">AFuture</a></span><span class="o">&lt;</span><span class="n"><a href="../astring/">AString</a></span><span class="o">&gt;</span><span class="w"> </span><span class="n">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../athread/">AThread</a></span><span class="o">::</span><span class="n">main</span><span class="p">()</span><span class="o">-&gt;</span><span class="n"><a href="../migration/7-to-8/async/">async</a></span><span class="p">([</span><span class="k">this</span><span class="p">]</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="n">mLabel</span><span class="o">-&gt;</span><span class="n">text</span><span class="p">();</span><span class="w"> </span><span class="p">});</span>
 </span></code></pre></div>
 <p>The lambda runs when the thread processes its messages, never inline. If it returns an <code><a href="../afuture/">AFuture</a>&lt;T&gt;</code>, the result is
 <code><a href="../afuture/">AFuture</a>&lt;T&gt;</code>, not <code><a href="../afuture/">AFuture</a>&lt;<a href="../afuture/">AFuture</a>&lt;T&gt;&gt;</code>. Don't block on the result on that same thread: the lambda can't run while
@@ -2141,13 +2213,13 @@ the work when the future is cancelled.</p>
 <p>Destroying the last copy of a future cancels the operation. When the result is not needed, but the operation has to
 finish anyway (sending a log, saving a file), call <a href="../afuture/#AFuture::keepAlive"><code>AFuture::keepAlive()</code></a>:</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a><span class="n">sendAnalytics</span><span class="p">(</span><span class="n">event</span><span class="p">).</span><span class="n">onException</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">warn</span><span class="p">(</span><span class="s">&quot;Analytics&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
+</span><span id="__span-11-2"><a id="__codelineno-11-2" name="__codelineno-11-2" href="#__codelineno-11-2"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">warn</span><span class="p">(</span><span class="s">&quot;Analytics&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
 </span><span id="__span-11-3"><a id="__codelineno-11-3" name="__codelineno-11-3" href="#__codelineno-11-3"></a><span class="p">}).</span><span class="n">keepAlive</span><span class="p">();</span>
 </span></code></pre></div>
 <p>The operation then runs until it completes or fails, and the callbacks are still called.</p>
 <h2 id="combining-futures">Combining futures<a class="headerlink" href="#combining-futures" title="Permanent link">#</a></h2>
 <p><a href="../afuture/#AFuture::all"><code>AFuture::all()</code></a> waits for several futures and gives their values as a tuple; it fails as soon as one of them fails.
-<a href="../afuture/#AFuture::any"><code>AFuture::any()</code></a> takes the first future to complete or fail; the value comes as a variant whose <a href="../">index</a> is the position of
+<a href="../afuture/#AFuture::any"><code>AFuture::any()</code></a> takes the first future to complete or fail; the value comes as a variant whose <a href="../migration/7-to-8/">index</a> is the position of
 that future. <code>void</code> futures give <code>std::monostate</code>. Both drop the futures that are still running once they are done, so
 those are cancelled.</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="n"><a href="../afuture/">AFuture</a></span><span class="o">&lt;&gt;</span><span class="w"> </span><span class="n">MyView</span><span class="o">::</span><span class="n">load</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -2180,7 +2252,7 @@ like <code><a href="../afuture/">AFuture</a>&lt;&gt;::any(future, <a href="../at
 <tr>
 <td><code><a href="../athreadpool/#AThreadPool::global">AThreadPool::global()</a>.async(...)</code></td>
 <td><code>new Worker(...)</code></td>
-<td><code>async(Dispatchers.Default)</code></td>
+<td><code><a href="../migration/7-to-8/async/">async</a>(Dispatchers.Default)</code></td>
 <td><code>Task.Run(...)</code></td>
 <td><code>tokio::spawn_blocking(...)</code></td>
 </tr>
@@ -2206,9 +2278,9 @@ like <code><a href="../afuture/">AFuture</a>&lt;&gt;::any(future, <a href="../at
 <td><code>.map(...)</code> / <code>.or_else(...)</code></td>
 </tr>
 <tr>
-<td><code>thread-&gt;async(...)</code></td>
+<td><code>thread-&gt;<a href="../migration/7-to-8/async/">async</a>(...)</code></td>
 <td><code>postMessage</code> to a worker</td>
-<td><code>async(Dispatchers.Main)</code></td>
+<td><code><a href="../migration/7-to-8/async/">async</a>(Dispatchers.Main)</code></td>
 <td><code>Dispatcher.InvokeAsync(...)</code></td>
 <td><code>spawn</code> on a local executor</td>
 </tr>
@@ -2229,7 +2301,7 @@ like <code><a href="../afuture/">AFuture</a>&lt;&gt;::any(future, <a href="../at
 <tr>
 <td><code>then(...)</code></td>
 <td><code>then(v =&gt; ...)</code></td>
-<td><code>async { f(d.await()) }</code></td>
+<td><code><a href="../migration/7-to-8/async/">async</a> { f(d.await()) }</code></td>
 <td><code>ContinueWith(t =&gt; ...)</code></td>
 <td><code>.map(...)</code></td>
 </tr>

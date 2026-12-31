@@ -332,6 +332,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -1358,7 +1407,7 @@ We are migrating to a new documentation engine. Please report presentation issue
 <summary><a href="../examples/">examples</a>/ui/<a href="../views/">views</a>/src/ExampleWindow.cpp</summary>
 <p><a href="../views-example/">Views Example</a> — All-in-one <a href="../views/">views</a> building example.</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="w">              </span><span class="c1">// the window is under construction here, so the call is bound to the container instead of `this`</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">              </span><span class="n">mAsync</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n">async</span><span class="p">([</span><span class="n">container</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_weak</span><span class="o">&lt;</span><span class="n"><a href="../aviewcontainer/">AViewContainer</a></span><span class="o">&gt;</span><span class="p">(</span><span class="n">it</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">              </span><span class="n">mAsync</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n"><a href="../migration/7-to-8/async/">async</a></span><span class="p">([</span><span class="n">container</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">_weak</span><span class="o">&lt;</span><span class="n"><a href="../aviewcontainer/">AViewContainer</a></span><span class="o">&gt;</span><span class="p">(</span><span class="n">it</span><span class="p">)]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">                  </span><span class="k">auto</span><span class="w"> </span><span class="n">drawable</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../idrawable/">IDrawable</a></span><span class="o">::</span><span class="n">fromUrl</span><span class="p">(</span>
 </span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">                      </span><span class="s">&quot;https://raster.shields.io/github/stars/aui-framework/aui?style=raster&amp;logo=github&quot;</span><span class="p">);</span>
 </span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="hll"><span class="w">                  </span><span class="n"><a href="../athread/">AThread</a></span><span class="o">::</span><span class="n">main</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">enqueue</span><span class="p">(</span><span class="n">container</span><span class="p">,</span><span class="w"> </span><span class="p">[</span><span class="n">container</span><span class="p">,</span><span class="w"> </span><span class="n">drawable</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>

@@ -336,6 +336,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -888,10 +937,10 @@ We are migrating to a new documentation engine. Please report presentation issue
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_17" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_18" checked>
         
           
-          <label class="md-nav__link" for="__nav_17" id="__nav_17_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_18" id="__nav_18_label" tabindex="0">
             
   
   
@@ -904,8 +953,8 @@ We are migrating to a new documentation engine. Please report presentation issue
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_17_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_17">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_18_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_18">
             <span class="md-nav__icon md-icon"></span>
             aui::updater
           </label>
@@ -1909,7 +1958,7 @@ update.</p>
 <h2 id="UpdaterTest_Typical_Implementation">Typical Implementation<a class="headerlink" href="#UpdaterTest_Typical_Implementation" title="Permanent link">#</a></h2>
 <p><a href="../aupdater/">AUpdater</a> is an abstract class; it needs some functions to be implemented by you.</p>
 <p>In this example, let's implement auto update from GitHub release pages.
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">static</span><span class="w"> </span><span class="k">constexpr</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="n">LOG_TAG</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;MyUpdater&quot;</span><span class="p">;</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">static</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../alogcategory/">ALogCategory</a></span><span class="w"> </span><span class="n">LOG_TAG</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;MyUpdater&quot;</span><span class="w"> </span><span class="p">};</span>
 </span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="k">class</span><span class="w"> </span><span class="nc">MyUpdater</span><span class="o">:</span><span class="w"> </span><span class="k">public</span><span class="w"> </span><span class="n"><a href="../aupdater/">AUpdater</a></span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="k">public</span><span class="o">:</span>
 </span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="o">~</span><span class="n">MyUpdater</span><span class="p">()</span><span class="w"> </span><span class="k">override</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">default</span><span class="p">;</span>
@@ -1919,7 +1968,7 @@ update.</p>
 </span><span id="__span-1-8"><a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n"><a href="../aui_threadpool_x/">AUI_THREADPOOL_X</a></span><span class="w"> </span><span class="p">[</span><span class="o">=</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-9"><a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a><span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-10"><a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a><span class="w">                </span><span class="k">auto</span><span class="w"> </span><span class="n">githubLatestRelease</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aui</span><span class="o">::</span><span class="n">updater</span><span class="o">::</span><span class="n">github</span><span class="o">::</span><span class="n">latestRelease</span><span class="p">(</span><span class="s">&quot;aui-framework&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;example_app&quot;</span><span class="p">);</span>
-</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">                </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Found latest release: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">githubLatestRelease</span><span class="p">.</span><span class="n">tag_name</span><span class="p">;</span>
+</span><span id="__span-1-11"><a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a><span class="w">                </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Found latest release: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">githubLatestRelease</span><span class="p">.</span><span class="n">tag_name</span><span class="p">;</span>
 </span><span id="__span-1-12"><a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a><span class="w">                </span><span class="k">auto</span><span class="w"> </span><span class="n">ourVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aui</span><span class="o">::</span><span class="n">updater</span><span class="o">::</span><span class="n">Semver</span><span class="o">::</span><span class="n">fromString</span><span class="p">(</span><span class="n"><a href="../aui_pp_stringize/">AUI_PP_STRINGIZE</a></span><span class="p">(</span><span class="n">AUI_CMAKE_PROJECT_VERSION</span><span class="p">));</span>
 </span><span id="__span-1-13"><a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a><span class="w">                </span><span class="k">auto</span><span class="w"> </span><span class="n">theirVersion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">aui</span><span class="o">::</span><span class="n">updater</span><span class="o">::</span><span class="n">Semver</span><span class="o">::</span><span class="n">fromString</span><span class="p">(</span><span class="n">githubLatestRelease</span><span class="p">.</span><span class="n">tag_name</span><span class="p">);</span>
 </span><span id="__span-1-14"><a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>
@@ -1934,7 +1983,7 @@ update.</p>
 </span><span id="__span-1-23"><a id="__codelineno-1-23" name="__codelineno-1-23" href="#__codelineno-1-23"></a><span class="w">                </span><span class="k">auto</span><span class="w"> </span><span class="n">it</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ranges</span><span class="o">::</span><span class="n">find_if</span><span class="p">(</span>
 </span><span id="__span-1-24"><a id="__codelineno-1-24" name="__codelineno-1-24" href="#__codelineno-1-24"></a><span class="w">                    </span><span class="n">githubLatestRelease</span><span class="p">.</span><span class="n">assets</span><span class="p">,</span><span class="w"> </span><span class="n">predicate</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">aui</span><span class="o">::</span><span class="n">updater</span><span class="o">::</span><span class="n">github</span><span class="o">::</span><span class="n">LatestReleaseResponse</span><span class="o">::</span><span class="n">Asset</span><span class="o">::</span><span class="n">name</span><span class="p">);</span>
 </span><span id="__span-1-25"><a id="__codelineno-1-25" name="__codelineno-1-25" href="#__codelineno-1-25"></a><span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">it</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">ranges</span><span class="o">::</span><span class="n">end</span><span class="p">(</span><span class="n">githubLatestRelease</span><span class="p">.</span><span class="n">assets</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">                    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">warn</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span>
+</span><span id="__span-1-26"><a id="__codelineno-1-26" name="__codelineno-1-26" href="#__codelineno-1-26"></a><span class="w">                    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">warn</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span>
 </span><span id="__span-1-27"><a id="__codelineno-1-27" name="__codelineno-1-27" href="#__codelineno-1-27"></a><span class="w">                        </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Newer version was found but a package appropriate for your platform is not available. &quot;</span>
 </span><span id="__span-1-28"><a id="__codelineno-1-28" name="__codelineno-1-28" href="#__codelineno-1-28"></a><span class="w">                           </span><span class="s">&quot;Expected: &quot;</span>
 </span><span id="__span-1-29"><a id="__codelineno-1-29" name="__codelineno-1-29" href="#__codelineno-1-29"></a><span class="w">                        </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">predicate</span><span class="p">.</span><span class="n">getQualifierDebug</span><span class="p">()</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;, got: &quot;</span>
@@ -1942,7 +1991,7 @@ update.</p>
 </span><span id="__span-1-31"><a id="__codelineno-1-31" name="__codelineno-1-31" href="#__codelineno-1-31"></a><span class="w">                            </span><span class="n">ranges</span><span class="o">::</span><span class="n">view</span><span class="o">::</span><span class="n">transform</span><span class="p">(</span><span class="o">&amp;</span><span class="n">aui</span><span class="o">::</span><span class="n">updater</span><span class="o">::</span><span class="n">github</span><span class="o">::</span><span class="n">LatestReleaseResponse</span><span class="o">::</span><span class="n">Asset</span><span class="o">::</span><span class="n">name</span><span class="p">));</span>
 </span><span id="__span-1-32"><a id="__codelineno-1-32" name="__codelineno-1-32" href="#__codelineno-1-32"></a><span class="w">                    </span><span class="k">return</span><span class="p">;</span>
 </span><span id="__span-1-33"><a id="__codelineno-1-33" name="__codelineno-1-33" href="#__codelineno-1-33"></a><span class="w">                </span><span class="p">}</span>
-</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">                </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;To download: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">mDownloadUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="o">-&gt;</span><span class="n">browser_download_url</span><span class="p">);</span>
+</span><span id="__span-1-34"><a id="__codelineno-1-34" name="__codelineno-1-34" href="#__codelineno-1-34"></a><span class="w">                </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;To download: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="p">(</span><span class="n">mDownloadUrl</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">it</span><span class="o">-&gt;</span><span class="n">browser_download_url</span><span class="p">);</span>
 </span><span id="__span-1-35"><a id="__codelineno-1-35" name="__codelineno-1-35" href="#__codelineno-1-35"></a>
 </span><span id="__span-1-36"><a id="__codelineno-1-36" name="__codelineno-1-36" href="#__codelineno-1-36"></a><span class="w">                </span><span class="n">getThread</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">enqueue</span><span class="p">([</span><span class="k">this</span><span class="p">,</span><span class="w"> </span><span class="n">self</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">shared_from_this</span><span class="p">(),</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">githubLatestRelease</span><span class="p">.</span><span class="n">tag_name</span><span class="p">]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-37"><a id="__codelineno-1-37" name="__codelineno-1-37" href="#__codelineno-1-37"></a><span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">AMessageBox</span><span class="o">::</span><span class="n">show</span><span class="p">(</span>
@@ -1955,7 +2004,7 @@ update.</p>
 </span><span id="__span-1-44"><a id="__codelineno-1-44" name="__codelineno-1-44" href="#__codelineno-1-44"></a><span class="w">                </span><span class="p">});</span>
 </span><span id="__span-1-45"><a id="__codelineno-1-45" name="__codelineno-1-45" href="#__codelineno-1-45"></a>
 </span><span id="__span-1-46"><a id="__codelineno-1-46" name="__codelineno-1-46" href="#__codelineno-1-46"></a><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="w">                </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Can&#39;t check for updates: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
+</span><span id="__span-1-47"><a id="__codelineno-1-47" name="__codelineno-1-47" href="#__codelineno-1-47"></a><span class="w">                </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Can&#39;t check for updates: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
 </span><span id="__span-1-48"><a id="__codelineno-1-48" name="__codelineno-1-48" href="#__codelineno-1-48"></a><span class="w">                </span><span class="n">getThread</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">enqueue</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-49"><a id="__codelineno-1-49" name="__codelineno-1-49" href="#__codelineno-1-49"></a><span class="w">                    </span><span class="n">AMessageBox</span><span class="o">::</span><span class="n">show</span><span class="p">(</span>
 </span><span id="__span-1-50"><a id="__codelineno-1-50" name="__codelineno-1-50" href="#__codelineno-1-50"></a><span class="w">                        </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Oops!&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;There is an error occurred while checking for updates. Please try again later.&quot;</span><span class="p">,</span>
@@ -1972,7 +2021,7 @@ update.</p>
 </span><span id="__span-1-61"><a id="__codelineno-1-61" name="__codelineno-1-61" href="#__codelineno-1-61"></a><span class="w">              </span><span class="n">downloadAndUnpack</span><span class="p">(</span><span class="n">mDownloadUrl</span><span class="p">,</span><span class="w"> </span><span class="n">unpackedUpdateDir</span><span class="p">);</span>
 </span><span id="__span-1-62"><a id="__codelineno-1-62" name="__codelineno-1-62" href="#__codelineno-1-62"></a><span class="w">              </span><span class="n">reportReadyToApplyAndRestart</span><span class="p">(</span><span class="n">makeDefaultInstallationCmdline</span><span class="p">());</span>
 </span><span id="__span-1-63"><a id="__codelineno-1-63" name="__codelineno-1-63" href="#__codelineno-1-63"></a><span class="w">          </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-64"><a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a><span class="w">              </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Can&#39;t check for updates: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
+</span><span id="__span-1-64"><a id="__codelineno-1-64" name="__codelineno-1-64" href="#__codelineno-1-64"></a><span class="w">              </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="n">LOG_TAG</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Can&#39;t check for updates: &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
 </span><span id="__span-1-65"><a id="__codelineno-1-65" name="__codelineno-1-65" href="#__codelineno-1-65"></a><span class="w">              </span><span class="n">getThread</span><span class="p">()</span><span class="o">-&gt;</span><span class="n">enqueue</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-66"><a id="__codelineno-1-66" name="__codelineno-1-66" href="#__codelineno-1-66"></a><span class="w">                </span><span class="n">AMessageBox</span><span class="o">::</span><span class="n">show</span><span class="p">(</span>
 </span><span id="__span-1-67"><a id="__codelineno-1-67" name="__codelineno-1-67" href="#__codelineno-1-67"></a><span class="w">                    </span><span class="k">nullptr</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;Oops!&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;There is an error occurred while downloading update. Please try again later.&quot;</span><span class="p">,</span>
@@ -2015,14 +2064,9 @@ their work. They even might not care about updates.</p>
 <div class="grid cards">
 <ul>
 <li>
-<p><strong><a href="../aui_updater_semver/">aui::updater::Semver</a></strong></p>
+<p><strong><a href="../aui_updater_github_latestreleaseresponse/">aui::updater::github::LatestReleaseResponse</a></strong></p>
 <hr />
-<p>Semantic version.</p>
-</li>
-<li>
-<p><strong><a href="../aupdater/">AUpdater</a></strong></p>
-<hr />
-<p>Updater class.</p>
+<p>Subset of the GitHub "latest release" REST API response.</p>
 </li>
 <li>
 <p><strong><a href="../aui_updater_appropriateportablepackagepredicate/">aui::updater::AppropriatePortablePackagePredicate</a></strong></p>
@@ -2030,9 +2074,14 @@ their work. They even might not care about updates.</p>
 <p>Determines whether the passed package name is a portable package that matches current arch and platform.</p>
 </li>
 <li>
-<p><strong><a href="../aui_updater_github_latestreleaseresponse/">aui::updater::github::LatestReleaseResponse</a></strong></p>
+<p><strong><a href="../aupdater/">AUpdater</a></strong></p>
 <hr />
-<p>Subset of the GitHub "latest release" REST API response.</p>
+<p>Updater class.</p>
+</li>
+<li>
+<p><strong><a href="../aui_updater_semver/">aui::updater::Semver</a></strong></p>
+<hr />
+<p>Semantic version.</p>
 </li>
 </ul>
 </div>

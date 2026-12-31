@@ -332,6 +332,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -1972,7 +2021,7 @@ We are migrating to a new documentation engine. Please report presentation issue
 </span><span id="__span-3-11"><a id="__codelineno-3-11" name="__codelineno-3-11"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-3-12"><a id="__codelineno-3-12" name="__codelineno-3-12"></a><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
-<p><strong>Purpose:</strong> Converts SDL3 mouse button constants to AUI's pointer <a href="../">index</a> format.</p>
+<p><strong>Purpose:</strong> Converts SDL3 mouse button constants to AUI's pointer <a href="../migration/7-to-8/">index</a> format.</p>
 <p><strong>Mappings:</strong></p>
 <ul>
 <li><code>SDL_BUTTON_LEFT</code> → Left mouse button</li>
@@ -2135,7 +2184,7 @@ We are migrating to a new documentation engine. Please report presentation issue
 <span class="normal"><a href="#__codelineno-5-2">2</a></span>
 <span class="normal"><a href="#__codelineno-5-3">3</a></span>
 <span class="normal"><a href="#__codelineno-5-4">4</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">SDL_Init</span><span class="p">(</span><span class="n">SDL_INIT_VIDEO</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
 </span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4"></a><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
@@ -2150,7 +2199,7 @@ We are migrating to a new documentation engine. Please report presentation issue
 <span class="normal"><a href="#__codelineno-6-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1"></a><span class="n">EmbedWindow</span><span class="w"> </span><span class="n">window</span><span class="p">;</span>
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2"></a><span class="n">window</span><span class="p">.</span><span class="n">sdl_window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_CreateWindow</span><span class="p">(</span><span class="s">&quot;AUI + SDL3&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_WINDOW_OPENGL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">SDL_WINDOW_RESIZABLE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">SDL_WINDOW_HIGH_PIXEL_DENSITY</span><span class="p">);</span>
 </span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">window</span><span class="p">.</span><span class="n">sdl_window</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
 </span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6"></a><span class="p">}</span>
 </span></code></pre></div></td></tr></table></div>
@@ -2171,7 +2220,7 @@ We are migrating to a new documentation engine. Please report presentation issue
 <span class="normal"><a href="#__codelineno-7-5">5</a></span>
 <span class="normal"><a href="#__codelineno-7-6">6</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1"></a><span class="n">window</span><span class="p">.</span><span class="n">gl_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_GL_CreateContext</span><span class="p">(</span><span class="n">window</span><span class="p">.</span><span class="n">sdl_window</span><span class="p">);</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">window</span><span class="p">.</span><span class="n">gl_context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5"></a><span class="p">}</span>
 </span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6"></a><span class="n">SDL_GL_MakeCurrent</span><span class="p">(</span><span class="n">window</span><span class="p">.</span><span class="n">sdl_window</span><span class="p">,</span><span class="w"> </span><span class="n">window</span><span class="p">.</span><span class="n">gl_context</span><span class="p">);</span>
@@ -2190,7 +2239,7 @@ We are migrating to a new documentation engine. Please report presentation issue
 <span class="normal"><a href="#__codelineno-8-9"> 9</a></span>
 <span class="normal"><a href="#__codelineno-8-10">10</a></span>
 <span class="normal"><a href="#__codelineno-8-11">11</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1"></a><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">OpenGLRenderer</span><span class="o">::</span><span class="n">loadGL</span><span class="p">((</span><span class="n">OpenGLRenderer</span><span class="o">::</span><span class="n">GLLoadProc</span><span class="p">)</span><span class="n">SDL_GL_GetProcAddress</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;OpenGLRenderer&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Failed to load GL&quot;</span><span class="p">;</span>
+</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;OpenGLRenderer&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Failed to load GL&quot;</span><span class="p">;</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3"></a><span class="w">    </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4"></a><span class="p">}</span>
 </span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5"></a>
@@ -2227,7 +2276,7 @@ We are migrating to a new documentation engine. Please report presentation issue
 </span><span id="__span-9-5"><a id="__codelineno-9-5" name="__codelineno-9-5"></a><span class="w">        </span><span class="n"><a href="../abutton/">Button</a></span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-9-6"><a id="__codelineno-9-6" name="__codelineno-9-6"></a><span class="w">            </span><span class="p">.</span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../alabel/">Label</a></span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;Click <a href="../me/">me</a>&quot;</span><span class="w"> </span><span class="p">},</span>
 </span><span id="__span-9-7"><a id="__codelineno-9-7" name="__codelineno-9-7"></a><span class="w">            </span><span class="p">.</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="w">                </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Test&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hello world!&quot;</span><span class="p">;</span>
+</span><span id="__span-9-8"><a id="__codelineno-9-8" name="__codelineno-9-8"></a><span class="w">                </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Test&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hello world!&quot;</span><span class="p">;</span>
 </span><span id="__span-9-9"><a id="__codelineno-9-9" name="__codelineno-9-9"></a><span class="w">            </span><span class="p">}</span>
 </span><span id="__span-9-10"><a id="__codelineno-9-10" name="__codelineno-9-10"></a><span class="w">        </span><span class="p">}</span>
 </span><span id="__span-9-11"><a id="__codelineno-9-11" name="__codelineno-9-11"></a><span class="w">    </span><span class="p">}</span>
@@ -2796,7 +2845,7 @@ affect the SDL loop. See <a href="../app-lifetime/">Application lifetime &amp; i
 <span class="normal"><a href="#__codelineno-15-409">409</a></span>
 <span class="normal"><a href="#__codelineno-15-410">410</a></span>
 <span class="normal"><a href="#__codelineno-15-411">411</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-15-1"><a id="__codelineno-15-1" name="__codelineno-15-1"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Common/AUtf8.hpp&gt;</span>
-</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Logging/ALogger.h&gt;</span>
+</span><span id="__span-15-2"><a id="__codelineno-15-2" name="__codelineno-15-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/<a href="../migration/7-to-8/logging/">Logging</a>/ALogger.h&gt;</span>
 </span><span id="__span-15-3"><a id="__codelineno-15-3" name="__codelineno-15-3"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/Entry.h&gt;</span>
 </span><span id="__span-15-4"><a id="__codelineno-15-4" name="__codelineno-15-4"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/APlatform.h&gt;</span>
 </span><span id="__span-15-5"><a id="__codelineno-15-5" name="__codelineno-15-5"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;AUI/Platform/AGLEmbedContext.h&gt;</span>
@@ -3119,7 +3168,7 @@ affect the SDL loop. See <a href="../app-lifetime/">Application lifetime &amp; i
 </span><span id="__span-15-322"><a id="__codelineno-15-322" name="__codelineno-15-322"></a><span class="n"><a href="../aui_entry/">AUI_ENTRY</a></span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-15-323"><a id="__codelineno-15-323" name="__codelineno-15-323"></a><span class="w">    </span><span class="c1">/// [SDL_Init]</span>
 </span><span id="__span-15-324"><a id="__codelineno-15-324" name="__codelineno-15-324"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">SDL_Init</span><span class="p">(</span><span class="n">SDL_INIT_VIDEO</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-15-325"><a id="__codelineno-15-325" name="__codelineno-15-325"></a><span class="w">        </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
+</span><span id="__span-15-325"><a id="__codelineno-15-325" name="__codelineno-15-325"></a><span class="w">        </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
 </span><span id="__span-15-326"><a id="__codelineno-15-326" name="__codelineno-15-326"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><span id="__span-15-327"><a id="__codelineno-15-327" name="__codelineno-15-327"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-15-328"><a id="__codelineno-15-328" name="__codelineno-15-328"></a><span class="w">    </span><span class="c1">/// [SDL_Init]</span>
@@ -3128,7 +3177,7 @@ affect the SDL loop. See <a href="../app-lifetime/">Application lifetime &amp; i
 </span><span id="__span-15-331"><a id="__codelineno-15-331" name="__codelineno-15-331"></a><span class="w">    </span><span class="n">EmbedWindow</span><span class="w"> </span><span class="n">window</span><span class="p">;</span>
 </span><span id="__span-15-332"><a id="__codelineno-15-332" name="__codelineno-15-332"></a><span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="n">sdl_window</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_CreateWindow</span><span class="p">(</span><span class="s">&quot;AUI + SDL3&quot;</span><span class="p">,</span><span class="w"> </span><span class="mi">600</span><span class="p">,</span><span class="w"> </span><span class="mi">400</span><span class="p">,</span><span class="w"> </span><span class="n">SDL_WINDOW_OPENGL</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">SDL_WINDOW_RESIZABLE</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">SDL_WINDOW_HIGH_PIXEL_DENSITY</span><span class="p">);</span>
 </span><span id="__span-15-333"><a id="__codelineno-15-333" name="__codelineno-15-333"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">window</span><span class="p">.</span><span class="n">sdl_window</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-15-334"><a id="__codelineno-15-334" name="__codelineno-15-334"></a><span class="w">        </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
+</span><span id="__span-15-334"><a id="__codelineno-15-334" name="__codelineno-15-334"></a><span class="w">        </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
 </span><span id="__span-15-335"><a id="__codelineno-15-335" name="__codelineno-15-335"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><span id="__span-15-336"><a id="__codelineno-15-336" name="__codelineno-15-336"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-15-337"><a id="__codelineno-15-337" name="__codelineno-15-337"></a><span class="w">    </span><span class="c1">/// [CreateWindow]</span>
@@ -3136,7 +3185,7 @@ affect the SDL loop. See <a href="../app-lifetime/">Application lifetime &amp; i
 </span><span id="__span-15-339"><a id="__codelineno-15-339" name="__codelineno-15-339"></a><span class="w">    </span><span class="c1">/// [GLContext]</span>
 </span><span id="__span-15-340"><a id="__codelineno-15-340" name="__codelineno-15-340"></a><span class="w">    </span><span class="n">window</span><span class="p">.</span><span class="n">gl_context</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">SDL_GL_CreateContext</span><span class="p">(</span><span class="n">window</span><span class="p">.</span><span class="n">sdl_window</span><span class="p">);</span>
 </span><span id="__span-15-341"><a id="__codelineno-15-341" name="__codelineno-15-341"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">window</span><span class="p">.</span><span class="n">gl_context</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-15-342"><a id="__codelineno-15-342" name="__codelineno-15-342"></a><span class="w">        </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
+</span><span id="__span-15-342"><a id="__codelineno-15-342" name="__codelineno-15-342"></a><span class="w">        </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;SDL3&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">SDL_GetError</span><span class="p">();</span>
 </span><span id="__span-15-343"><a id="__codelineno-15-343" name="__codelineno-15-343"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><span id="__span-15-344"><a id="__codelineno-15-344" name="__codelineno-15-344"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-15-345"><a id="__codelineno-15-345" name="__codelineno-15-345"></a><span class="w">    </span><span class="n">SDL_GL_MakeCurrent</span><span class="p">(</span><span class="n">window</span><span class="p">.</span><span class="n">sdl_window</span><span class="p">,</span><span class="w"> </span><span class="n">window</span><span class="p">.</span><span class="n">gl_context</span><span class="p">);</span>
@@ -3148,7 +3197,7 @@ affect the SDL loop. See <a href="../app-lifetime/">Application lifetime &amp; i
 </span><span id="__span-15-351"><a id="__codelineno-15-351" name="__codelineno-15-351"></a>
 </span><span id="__span-15-352"><a id="__codelineno-15-352" name="__codelineno-15-352"></a><span class="w">    </span><span class="c1">/// [RendererSetup]</span>
 </span><span id="__span-15-353"><a id="__codelineno-15-353" name="__codelineno-15-353"></a><span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="n">OpenGLRenderer</span><span class="o">::</span><span class="n">loadGL</span><span class="p">((</span><span class="n">OpenGLRenderer</span><span class="o">::</span><span class="n">GLLoadProc</span><span class="p">)</span><span class="n">SDL_GL_GetProcAddress</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-15-354"><a id="__codelineno-15-354" name="__codelineno-15-354"></a><span class="w">        </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;OpenGLRenderer&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Failed to load GL&quot;</span><span class="p">;</span>
+</span><span id="__span-15-354"><a id="__codelineno-15-354" name="__codelineno-15-354"></a><span class="w">        </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">err</span><span class="p">(</span><span class="s">&quot;OpenGLRenderer&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Failed to load GL&quot;</span><span class="p">;</span>
 </span><span id="__span-15-355"><a id="__codelineno-15-355" name="__codelineno-15-355"></a><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
 </span><span id="__span-15-356"><a id="__codelineno-15-356" name="__codelineno-15-356"></a><span class="w">    </span><span class="p">}</span>
 </span><span id="__span-15-357"><a id="__codelineno-15-357" name="__codelineno-15-357"></a>
@@ -3168,7 +3217,7 @@ affect the SDL loop. See <a href="../app-lifetime/">Application lifetime &amp; i
 </span><span id="__span-15-371"><a id="__codelineno-15-371" name="__codelineno-15-371"></a><span class="w">            </span><span class="n"><a href="../abutton/">Button</a></span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-15-372"><a id="__codelineno-15-372" name="__codelineno-15-372"></a><span class="w">                </span><span class="p">.</span><span class="n">content</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../alabel/">Label</a></span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="s">&quot;Click <a href="../me/">me</a>&quot;</span><span class="w"> </span><span class="p">},</span>
 </span><span id="__span-15-373"><a id="__codelineno-15-373" name="__codelineno-15-373"></a><span class="w">                </span><span class="p">.</span><span class="n">onClick</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[]</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-15-374"><a id="__codelineno-15-374" name="__codelineno-15-374"></a><span class="w">                    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Test&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hello world!&quot;</span><span class="p">;</span>
+</span><span id="__span-15-374"><a id="__codelineno-15-374" name="__codelineno-15-374"></a><span class="w">                    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Test&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot;Hello world!&quot;</span><span class="p">;</span>
 </span><span id="__span-15-375"><a id="__codelineno-15-375" name="__codelineno-15-375"></a><span class="w">                </span><span class="p">}</span>
 </span><span id="__span-15-376"><a id="__codelineno-15-376" name="__codelineno-15-376"></a><span class="w">            </span><span class="p">}</span>
 </span><span id="__span-15-377"><a id="__codelineno-15-377" name="__codelineno-15-377"></a><span class="w">        </span><span class="p">}</span>

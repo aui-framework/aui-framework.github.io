@@ -332,6 +332,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -1554,7 +1603,7 @@ for an overview and a comparison with those.</p>
 <p>An AFuture is obtained from one of these:</p>
 <ul>
 <li><a href="../athreadpool/#AThreadPool::async"><code>AThreadPool::async()</code></a> runs a lambda on the thread pool:
-  <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">AFuture</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">theFuture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n">async</span><span class="p">([]</span><span class="w"> </span><span class="p">{</span>
+  <div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">AFuture</span><span class="o">&lt;</span><span class="kt">int</span><span class="o">&gt;</span><span class="w"> </span><span class="n">theFuture</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../athreadpool/">AThreadPool</a></span><span class="o">::</span><span class="n">global</span><span class="p">().</span><span class="n"><a href="../migration/7-to-8/async/">async</a></span><span class="p">([]</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="w">  </span><span class="n"><a href="../athread/">AThread</a></span><span class="o">::</span><span class="n">sleep</span><span class="p">(</span><span class="mi">1000</span><span class="p">);</span><span class="w"> </span><span class="c1">// long operation</span>
 </span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="mi">123</span><span class="p">;</span>
 </span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="p">});</span>
@@ -1670,7 +1719,7 @@ running are cancelled unless somebody else holds them. When it is cancelled, the
 <p>Completes as soon as one of the futures completes or fails, with its value or exception.</p>
 <dl class="doxygen-dl">
 <dt>Returns</dt>
-<dd>the value of the first future to complete; its <a href="../">index</a> in the variant is its position in the arguments.</dd>
+<dd>the value of the first future to complete; its <a href="../migration/7-to-8/">index</a> in the variant is its position in the arguments.</dd>
 </dl>
 <p>The counterpart of <code>Promise.race</code> in JavaScript, <code>select</code> in Kotlin and <code>Task.WhenAny</code> in C#. The other futures
 are dropped, so they are cancelled unless somebody else holds them.</p>
@@ -1841,7 +1890,7 @@ obtained without waiting.</dd>
 <p>"Fire and forget": by default, destroying the last AFuture cancels the operation. Use keepAlive for an
 operation whose result nobody waits for, but which has to finish: sending a log, saving a file. The callbacks
 subscribed with <code>onValue</code>/<code>onException</code> are still called.</p>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">sendAnalytics</span><span class="p">(</span><span class="n">event</span><span class="p">).</span><span class="n">onException</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">warn</span><span class="p">(</span><span class="s">&quot;Analytics&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span><span class="w"> </span><span class="p">}).</span><span class="n">keepAlive</span><span class="p">();</span>
+<div class="language-cpp highlight"><pre><span></span><code><span id="__span-23-1"><a id="__codelineno-23-1" name="__codelineno-23-1" href="#__codelineno-23-1"></a><span class="n">sendAnalytics</span><span class="p">(</span><span class="n">event</span><span class="p">).</span><span class="n">onException</span><span class="p">([](</span><span class="k">const</span><span class="w"> </span><span class="n"><a href="../aexception/">AException</a></span><span class="o">&amp;</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">warn</span><span class="p">(</span><span class="s">&quot;Analytics&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">e</span><span class="p">;</span><span class="w"> </span><span class="p">}).</span><span class="n">keepAlive</span><span class="p">();</span>
 </span></code></pre></div>
 <div style="position:absolute;opacity:0">
 <h3 AFuture::onCancel_ id="AFuture::onCancel">onCancel<a class="headerlink" href="#AFuture::onCancel" title="Permanent link">#</a></h3>

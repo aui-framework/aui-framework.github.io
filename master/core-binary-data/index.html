@@ -336,6 +336,55 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   
   
+    
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    <li class="md-nav__item md-nav__item--pruned md-nav__item--nested">
+      
+        
+  
+  
+  
+    
+  
+  
+  
+    <a href="../migration/7-to-8/" class="md-nav__link">
+      
+  
+  
+  <span class="md-ellipsis">
+    Migration
+    
+  </span>
+  
+
+      
+        <span class="md-nav__icon md-icon"></span>
+      
+    </a>
+  
+
+  
+
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../examples/" class="md-nav__link">
         
@@ -630,10 +679,10 @@ We are migrating to a new documentation engine. Please report presentation issue
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_11" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_12" checked>
         
           
-          <label class="md-nav__link" for="__nav_11" id="__nav_11_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_12" id="__nav_12_label" tabindex="0">
             
   
   
@@ -646,8 +695,8 @@ We are migrating to a new documentation engine. Please report presentation issue
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_11_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_11">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_12_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_12">
             <span class="md-nav__icon md-icon"></span>
             aui::core
           </label>
@@ -689,6 +738,29 @@ We are migrating to a new documentation engine. Please report presentation issue
   
   <span class="md-ellipsis">
     Strings
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../core-logging/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Logging
     
   </span>
   
@@ -1748,7 +1820,7 @@ from a pointer and size, and get a non-owning window into it with <code>slice()<
 </div>
 <p>A buffer can be constructed from a string with <code><a href="../abytebuffer/">AByteBuffer</a>::fromString()</code>, and read back as text with
 <code><a href="../astring/">AString</a>::fromUtf8(buffer)</code>. For a different text encoding, use the <code><a href="../astring/">AString</a>(<a href="../abytebufferview/">AByteBufferView</a>, AStringEncoding)</code>
-constructor and <code><a href="../astring/#AString::encode">AString::encode()</a></code>.</p>
+constructor and <code><a href="../astring/">AString</a>::encode()</code>.</p>
 <h2 id="hex-and-base64">Hex and Base64<a class="headerlink" href="#hex-and-base64" title="Permanent link">#</a></h2>
 <div class="language-cpp highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-1-1">1</a></span>
 <span class="normal"><a href="#__codelineno-1-2">2</a></span>
@@ -1827,7 +1899,7 @@ and add files with a lambda that writes their contents:</p>
 <p>To read, call <code>aui::archive::zip::read</code> with a seekable input stream and a visitor. It is called for each entry, and
 the entry's <a href="../data/">data</a> is available through <code>open()</code>. Don't use the stream after the visitor returns.</p>
 <div class="language-cpp highlight"><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">aui</span><span class="o">::</span><span class="n">archive</span><span class="o">::</span><span class="n">zip</span><span class="o">::</span><span class="n">read</span><span class="p">(</span><span class="n"><a href="../afileinputstream/">AFileInputStream</a></span><span class="p">(</span><span class="s">&quot;archive.zip&quot;</span><span class="p">),</span><span class="w"> </span><span class="p">[](</span><span class="k">const</span><span class="w"> </span><span class="n">aui</span><span class="o">::</span><span class="n">archive</span><span class="o">::</span><span class="n">FileEntry</span><span class="o">&amp;</span><span class="w"> </span><span class="n">entry</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n"><a href="../alogger/">ALogger</a></span><span class="o">::</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Zip&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">entry</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="w">    </span><span class="n">aui</span><span class="o">::</span><span class="n">logger</span><span class="p">().</span><span class="n">info</span><span class="p">(</span><span class="s">&quot;Zip&quot;</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">entry</span><span class="p">.</span><span class="n">name</span><span class="p">;</span>
 </span><span id="__span-4-3"><a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="w">    </span><span class="k">auto</span><span class="w"> </span><span class="n"><a href="../data/">data</a></span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n"><a href="../abytebuffer/">AByteBuffer</a></span><span class="o">::</span><span class="n">fromStream</span><span class="p">(</span><span class="n">entry</span><span class="p">.</span><span class="n">open</span><span class="p">());</span>
 </span><span id="__span-4-4"><a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="p">});</span>
 </span></code></pre></div>
